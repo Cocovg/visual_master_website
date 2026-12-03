@@ -4,9 +4,9 @@ withDefaults(defineProps<{ to?: string; label: string }>(), { to: '#' })
 
 <template>
   <a :href="to" class="arrow-link">
-    <span>{{ label }}</span>
-    <svg viewBox="0 0 48 24" aria-hidden="true">
-      <path d="M2 12h40M32 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <span class="arrow-link__label">{{ label }}</span>
+    <svg class="arrow-link__arrow" viewBox="0 0 40 30" aria-hidden="true">
+      <path d="M3 15h31M22 4l12 11-12 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
   </a>
 </template>
@@ -15,25 +15,22 @@ withDefaults(defineProps<{ to?: string; label: string }>(), { to: '#' })
 .arrow-link {
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-stretch: 115%;
   text-transform: uppercase;
   text-decoration: none;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
   color: inherit;
 }
 
-.arrow-link svg {
-  width: 2.75rem;
-  height: 1.5rem;
+.arrow-link__arrow {
+  width: 1.6em;
+  height: 1.2em;
+  flex: none;
   transition: transform 0.2s ease;
 }
 
-.arrow-link:hover svg,
-.arrow-link:focus-visible svg {
-  transform: translateX(6px);
+.arrow-link:hover .arrow-link__arrow,
+.arrow-link:focus-visible .arrow-link__arrow {
+  transform: translateX(5px);
 }
 </style>

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// Archivo with its width axis, so headings can use the extra-wide (125%) cut.
+// Inter (headings) and Poppins (body, nav, footer), matching the design.
 useHead({
   link: [
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
     {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Poppins:wght@400;500;600;700&display=swap',
     },
   ],
 })

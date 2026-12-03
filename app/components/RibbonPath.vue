@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // The light-blue ribbon that snakes through the page.
-// `d` is drawn in a 1440 x `height` coordinate space and stretched to the section;
-// the stroke keeps its width because of non-scaling-stroke.
+// Paths are drawn in the design's own coordinates (1100 wide x `height` tall),
+// so they line up with the stage and scale with it.
 defineProps<{
-  d: string
-  height?: number
+  paths: string[]
+  height: number
   width?: number
 }>()
 </script>
@@ -12,18 +12,19 @@ defineProps<{
 <template>
   <svg
     class="ribbon"
-    :viewBox="`0 0 1440 ${height ?? 900}`"
+    :viewBox="`0 0 1100 ${height}`"
     preserveAspectRatio="none"
     aria-hidden="true"
   >
     <path
+      v-for="d in paths"
+      :key="d"
       :d="d"
       fill="none"
       stroke="var(--c-ribbon)"
       :stroke-width="width ?? 30"
       stroke-linecap="round"
       stroke-linejoin="round"
-      vector-effect="non-scaling-stroke"
     />
   </svg>
 </template>
@@ -34,7 +35,7 @@ defineProps<{
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: -1;
+  overflow: visible;
   pointer-events: none;
 }
 </style>

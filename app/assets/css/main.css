@@ -1,19 +1,17 @@
 :root {
-  --c-ribbon: #b9d6f2;
-  --c-lavender: #d8cdf0;
-  --c-lavender-soft: #e7deef;
-  --c-purple: #7b3fc4;
-  --c-purple-deep: #2b0d3e;
-  --c-purple-ink: #3b1060;
-  --c-night: #1a0828;
-  --c-card: #dfe8f6;
+  --c-ribbon: #c3dcf4;
+  --c-title-blue: #c8def5;
+  --c-ink: #2a0b4d;
+  --c-night: #1f0628;
+  --c-purple: #7b45b8;
+  --c-card: #bfd9f2;
   --c-white: #ffffff;
 
-  --font-display: 'Archivo', system-ui, sans-serif;
-  --font-body: 'Archivo', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
 
-  --container: 72rem;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
+  /* The design is laid out on a 1100-unit-wide grid; 1u = 1/1100 of the stage width */
+  --u: calc(100cqw / 1100);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -23,8 +21,8 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--font-body);
-  line-height: 1.55;
-  color: var(--c-purple-deep);
+  line-height: 1.5;
+  color: var(--c-ink);
   background: var(--c-night);
   -webkit-font-smoothing: antialiased;
 }
@@ -33,33 +31,65 @@ img { display: block; max-width: 100%; }
 
 a { color: inherit; }
 
-.container {
-  width: 100%;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-
-/* Heavy, extra-wide uppercase headings */
+/* Heavy uppercase headings */
 .display {
   font-family: var(--font-display);
   font-weight: 900;
-  font-stretch: 125%;
   text-transform: uppercase;
-  line-height: 0.92;
+  line-height: 0.9;
   letter-spacing: -0.01em;
   margin: 0;
 }
 
-.body-copy {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  margin: 0 0 1rem;
+/* Small justified copy blocks, as in the design */
+.copy p {
+  margin: 0 0 1.2em;
+  text-align: justify;
+  hyphens: auto;
 }
 
-/* Sections that the ribbon runs through */
+/* ------------------------------------------------------------------
+   Sections reproduce the design as a "stage": a box with the design's
+   aspect ratio whose children are placed with percentages taken from it.
+   --x / --y / --w are % of the stage width / height / width.
+   ------------------------------------------------------------------ */
 .section {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.abs {
+  position: absolute;
+  left: calc(var(--x, 0) * 1%);
+  top: calc(var(--y, 0) * 1%);
+  width: calc(var(--w) * 1%);
+}
+
+/* Below this width the free-form layout is stacked into a normal column */
+@media (max-width: 899px) {
+  .stage {
+    aspect-ratio: auto !important;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 4rem 1.5rem;
+  }
+
+  .abs {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+  }
+
+  .ribbon { display: none; }
 }

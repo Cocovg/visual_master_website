@@ -1,32 +1,34 @@
 <script setup lang="ts">
+// Positions are % of the 1100 x 1060 design stage.
 const people = [
-  { src: '/images/sila-dancer.png', alt: 'Dancer in platform shoes', width: 503, height: 670 },
-  { src: '/images/vodafone-basketball.png', alt: 'Basketball player dribbling', width: 411, height: 487 },
-  { src: '/images/steve-guitar.png', alt: 'Guitarist with a white electric guitar', width: 493, height: 960 },
+  { src: '/images/sila-dancer.webp', alt: 'Dancer in platform shoes', width: 503, height: 670, x: 13.4, y: 20.8, w: 31.5 },
+  { src: '/images/vodafone-basketball.webp', alt: 'Basketball player dribbling', width: 411, height: 487, x: 36, y: 29, w: 25.8 },
+  { src: '/images/steve-guitar.webp', alt: 'Guitarist with a white electric guitar', width: 493, height: 960, x: 59, y: 20.5, w: 30.7 },
+]
+
+const ribbon = [
+  'M -400 185 L -10 185 C 110 175, 240 185, 270 265 C 300 345, 180 450, 120 560 C 70 660, 130 725, 230 685 C 330 645, 420 470, 500 340 C 560 240, 615 180, 655 260 C 695 340, 725 470, 790 470 C 860 470, 930 330, 990 300 C 1045 275, 1045 335, 1000 425 C 950 530, 860 705, 905 740 C 955 770, 1050 700, 1110 645 L 1500 400',
 ]
 </script>
 
 <template>
   <section id="get-inspired" class="inspired section">
-    <RibbonPath
-      :height="900"
-      d="M-40 260 C 120 120, 260 120, 300 300 S 160 640, 380 560 S 520 140, 660 180 S 700 560, 860 520 S 1000 120, 1180 160 S 1300 520, 1480 380"
-    />
+    <div class="stage">
+      <RibbonPath :paths="ribbon" :height="1060" :width="30" />
 
-    <div class="container inspired__inner">
-      <div class="inspired__people">
-        <img
-          v-for="(p, i) in people"
-          :key="p.src"
-          :src="p.src"
-          :alt="p.alt"
-          :width="p.width"
-          :height="p.height"
-          :style="{ '--i': i }"
-        >
-      </div>
+      <img
+        v-for="p in people"
+        :key="p.src"
+        class="abs inspired__person"
+        :style="{ '--x': p.x, '--y': p.y, '--w': p.w }"
+        :src="p.src"
+        :alt="p.alt"
+        :width="p.width"
+        :height="p.height"
+        loading="lazy"
+      >
 
-      <h2 class="display inspired__title">
+      <h2 class="abs display inspired__title" style="--x: 19.5; --y: 58; --w: 38">
         <span>Get</span>
         <span>Inspired</span>
       </h2>
@@ -36,48 +38,33 @@ const people = [
 
 <style scoped>
 .inspired {
-  padding: 8rem 0 10rem;
-  background: linear-gradient(180deg, #e6dcea 0%, #b9a9cc 35%, #5a3a78 70%, var(--c-purple-deep) 100%);
+  background: linear-gradient(180deg, #d4cee2 0%, #c9bfd8 25%, #9a8bab 52%, #5a4569 72%, #2a1235 88%, #1f0628 100%);
 }
 
-.inspired__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+.inspired .stage { aspect-ratio: 1100 / 1060; }
 
-.inspired__people {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: clamp(0.5rem, 3vw, 3rem);
-}
-
-/* Transparent cut-outs: same height, rising left to right like the design */
-.inspired__people img {
-  height: clamp(10rem, 28vw, 24rem);
-  width: auto;
-  filter: drop-shadow(0 20px 24px rgb(26 8 40 / 0.35));
-  translate: 0 calc(var(--i) * -2rem + 2rem);
-}
+/* no extra shadow: the cut-outs carry their own soft floor shadow */
+.inspired__person { height: auto; }
 
 .inspired__title {
-  align-self: flex-end;
-  margin-top: -1.5rem;
-  margin-right: 12%;
-  text-align: right;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
+  font-size: calc(83 * var(--u));
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  color: var(--c-ink);
+  -webkit-text-stroke: calc(5 * var(--u)) #f3eef9;
+  paint-order: stroke fill;
 }
 
-.inspired__title span:first-child { color: var(--c-white); }
-.inspired__title span:last-child {
-  color: var(--c-lavender);
-  text-shadow: 3px 3px 0 var(--c-purple-ink);
-}
+/* "Get" sticks out a little past the right edge of "Inspired" */
+.inspired__title span:first-child { margin-right: calc(-30 * var(--u)); }
 
-@media (max-width: 760px) {
-  .inspired__title { align-self: center; margin-right: 0; margin-top: 2rem; text-align: center; }
+@media (max-width: 899px) {
+  .inspired .stage { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-end; column-gap: 2%; }
+  .inspired__person { width: 32%; }
+  .inspired__title { width: 100%; align-items: center; font-size: clamp(2.5rem, 12vw, 4rem); -webkit-text-stroke-width: 3px; }
+  .inspired__title span:first-child { margin-right: 0; }
 }
 </style>
