@@ -20,6 +20,13 @@
 
   /* "desk" = the free-form desktop layout; below it the page stacks into one column */
   --breakpoint-desk: 56.25rem; /* 900px */
+
+  /* Hero photo slides up into view on load */
+  --animate-slide-up: slide-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  @keyframes slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -44,6 +51,18 @@
 /* Font size in design pixels (desk only), never below 9px: desk:fs-95, desk:fs-[9.5] */
 @utility fs-* {
   font-size: max(9px, calc(var(--spacing) * --value(number, [number])));
+}
+
+/* Think Beyond photos bob gently over their frames.
+   Set --float-x, --float-y and --float-rot per photo so each drifts its own way,
+   and --float-time / --float-delay so they drift out of step.
+   (A utility, not a theme value, so those variables are read on the element itself.) */
+@keyframes float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: var(--float-x, 0) var(--float-y, -3.5%); rotate: var(--float-rot, 0.6deg); }
+}
+@utility animate-float {
+  animation: float var(--float-time, 6s) ease-in-out var(--float-delay, 0s) infinite;
 }
 
 /* Small justified copy blocks, as in the design. Set --para-gap to change the space between paragraphs. */

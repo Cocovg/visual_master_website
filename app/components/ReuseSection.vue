@@ -7,12 +7,16 @@ const ribbon = [
   // second loop down the left edge
   'M -400 640 L -10 640 C 60 700, 100 900, 140 1050 C 160 1120, 200 1180, 240 1200',
 ]
+
+// Both photos slide in from outside the frame: the guitarist from the left, the woman from the right.
+const { target: section, reveal } = useReveal()
 </script>
 
 <!-- Coordinates are pixels of the 1100 x 1183 design. -->
 <template>
   <DesignStage
     id="without-limits"
+    ref="section"
     :height="1183"
     class="bg-[linear-gradient(180deg,#22062e_0,#7a5a82_3rem,#d8c5d8_7rem,#ddc8da_100%)] desk:bg-[linear-gradient(180deg,#1f0325_0%,#3a1c45_8%,#7e6a87_20%,#b9a4bb_28%,#d5c2d2_36%,#d5c2d2_100%)] [&>.stage]:pt-32 desk:[&>.stage]:pt-0"
   >
@@ -24,6 +28,7 @@ const ribbon = [
 
     <img
       class="w-4/5 self-center desk:absolute desk:top-448 desk:left-33 desk:w-407"
+      :class="reveal('-translate-x-[120%]')"
       src="/images/sss-guitar.webp"
       alt="Man playing an acoustic guitar, seen from above"
       width="532"
@@ -44,6 +49,7 @@ const ribbon = [
 
     <img
       class="w-4/5 self-center desk:absolute desk:top-306 desk:left-712 desk:w-333"
+      :class="reveal('translate-x-[125%]', 'delay-200')"
       src="/images/anneke-fur.webp"
       alt="Woman in a fur stole, seen from above"
       width="438"

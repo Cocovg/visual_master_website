@@ -15,7 +15,7 @@ const nav = [
     class="bg-[#7d7598] bg-[radial-gradient(ellipse_40%_65%_at_50%_68%,#9a918f_0%,rgb(154_145_143/0)_75%)]"
   >
     <img
-      class="order-5 w-full drop-shadow-[0_20px_30px_rgb(43_13_62/0.3)] desk:absolute desk:-top-1 desk:left-461 desk:w-634"
+      class="order-5 w-full motion-safe:animate-slide-up drop-shadow-[0_20px_30px_rgb(43_13_62/0.3)] desk:absolute desk:-top-1 desk:left-461 desk:w-634"
       src="/images/anneke-hero.webp"
       alt="Anneke sitting on the floor"
       width="840"
