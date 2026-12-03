@@ -22,7 +22,7 @@ const nav = [
       </div>
 
       <div class="hero__media">
-        <img :src="placeholder('hero', 640, 760)" alt="" width="640" height="760">
+        <img src="/images/anneke-hero.png" alt="Anneke sitting on the floor" width="840" height="1014">
       </div>
     </div>
 
@@ -95,10 +95,7 @@ const nav = [
 .hero__media img {
   width: 100%;
   height: auto;
-  aspect-ratio: 640 / 760;
-  object-fit: cover;
-  border-radius: 1.5rem;
-  box-shadow: 0 30px 60px -20px rgb(43 13 62 / 0.45);
+  filter: drop-shadow(0 30px 40px rgb(43 13 62 / 0.35));
 }
 
 .hero__scroll {

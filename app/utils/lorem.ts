@@ -1,9 +1,4 @@
-// Filler images until the real photography is available.
-// `seed` keeps the same picture on every load.
-export function placeholder(seed: string, width: number, height: number) {
-  return `https://picsum.photos/seed/vm-${seed}/${width}/${height}`
-}
-
+// Filler copy until the real texts are written.
 export const loremShort =
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus in risus. Phasellus condimentum, purus ac sagittis ultrices, nisi lectus aliquet neque, nec tincidunt nunc mi vitae neque.'
 

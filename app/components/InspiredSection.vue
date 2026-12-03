@@ -1,5 +1,9 @@
 <script setup lang="ts">
-const people = ['dancer', 'athlete', 'guitarist']
+const people = [
+  { src: '/images/sila-dancer.png', alt: 'Dancer in platform shoes', width: 503, height: 670 },
+  { src: '/images/vodafone-basketball.png', alt: 'Basketball player dribbling', width: 411, height: 487 },
+  { src: '/images/steve-guitar.png', alt: 'Guitarist with a white electric guitar', width: 493, height: 960 },
+]
 </script>
 
 <template>
@@ -12,12 +16,12 @@ const people = ['dancer', 'athlete', 'guitarist']
     <div class="container inspired__inner">
       <div class="inspired__people">
         <img
-          v-for="(seed, i) in people"
-          :key="seed"
-          :src="placeholder(seed, 320, 440)"
-          alt=""
-          width="320"
-          height="440"
+          v-for="(p, i) in people"
+          :key="p.src"
+          :src="p.src"
+          :alt="p.alt"
+          :width="p.width"
+          :height="p.height"
           :style="{ '--i': i }"
         >
       </div>
@@ -45,18 +49,16 @@ const people = ['dancer', 'athlete', 'guitarist']
 .inspired__people {
   display: flex;
   justify-content: center;
-  gap: clamp(1rem, 4vw, 3.5rem);
+  align-items: flex-end;
+  gap: clamp(0.5rem, 3vw, 3rem);
 }
 
+/* Transparent cut-outs: same height, rising left to right like the design */
 .inspired__people img {
-  width: clamp(7rem, 18vw, 13rem);
-  height: auto;
-  aspect-ratio: 320 / 440;
-  object-fit: cover;
-  border-radius: 1rem;
-  box-shadow: 0 24px 48px -16px rgb(26 8 40 / 0.5);
-  /* staggered heights like the cut-outs in the design */
-  translate: 0 calc(var(--i) * -1.5rem + 1.5rem);
+  height: clamp(10rem, 28vw, 24rem);
+  width: auto;
+  filter: drop-shadow(0 20px 24px rgb(26 8 40 / 0.35));
+  translate: 0 calc(var(--i) * -2rem + 2rem);
 }
 
 .inspired__title {

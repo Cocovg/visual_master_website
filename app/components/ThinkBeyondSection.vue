@@ -13,9 +13,9 @@
       </div>
 
       <div class="beyond__media">
-        <img class="beyond__main" :src="placeholder('greenscreen', 520, 420)" alt="" width="520" height="420">
-        <img class="beyond__thumb beyond__thumb--top" :src="placeholder('studio-a', 220, 260)" alt="" width="220" height="260">
-        <img class="beyond__thumb beyond__thumb--bottom" :src="placeholder('studio-b', 240, 300)" alt="" width="240" height="300">
+        <img class="beyond__main" src="/images/fill-greenscreen.png" alt="Green-screen shoot with a performer in a green suit" width="311" height="311">
+        <img class="beyond__thumb beyond__thumb--top" src="/images/fontys-bow.png" alt="Model with a giant pink bow on a green-screen set" width="166" height="180">
+        <img class="beyond__thumb beyond__thumb--bottom" src="/images/rubber-greenscreen.jpg" alt="Stylists preparing a model in a colourful outfit" width="800" height="1067">
         <ArrowLink class="beyond__link" label="Get informed" />
       </div>
     </div>
@@ -57,11 +57,11 @@
   box-shadow: 0 24px 48px -18px rgb(0 0 0 / 0.6);
 }
 
-.beyond__main { width: 68%; aspect-ratio: 520 / 420; height: auto; }
+.beyond__main { width: 58%; aspect-ratio: 1; height: auto; }
 
 .beyond__thumb { position: absolute; height: auto; }
-.beyond__thumb--top { width: 26%; aspect-ratio: 220 / 260; top: 0; right: 4%; }
-.beyond__thumb--bottom { width: 28%; aspect-ratio: 240 / 300; top: 15rem; right: 0; }
+.beyond__thumb--top { width: 24%; aspect-ratio: 166 / 180; top: 0; right: 4%; }
+.beyond__thumb--bottom { width: 28%; aspect-ratio: 3 / 4; top: 16rem; right: 0; }
 
 .beyond__link { margin-top: 1.25rem; color: var(--c-white); }
 

@@ -1,10 +1,16 @@
 <script setup lang="ts">
-const articles = [1, 2, 3].map(n => ({
-  id: n,
+const images = [
+  { src: '/images/fill-greenscreen.png', alt: 'Green-screen shoot with a performer in a green suit' },
+  { src: '/images/rubber-greenscreen.jpg', alt: 'Stylists preparing a model in a colourful outfit' },
+  { src: '/images/fontys-bow.png', alt: 'Model with a giant pink bow on a green-screen set' },
+]
+
+const articles = images.map((image, i) => ({
+  id: i + 1,
   title: 'Bringing stadium data to life:',
   excerpt:
     'What if watching football could answer your questions in real-time? Not "who is that number 8?" ten minutes after a substitution, or endless debates about whether your midfielder is actually having a bad game.',
-  image: placeholder(`news-${n}`, 400, 260),
+  image,
 }))
 </script>
 
@@ -15,7 +21,7 @@ const articles = [1, 2, 3].map(n => ({
 
       <div class="news__frame">
         <article v-for="a in articles" :key="a.id" class="news__card">
-          <img :src="a.image" alt="" width="400" height="260">
+          <img :src="a.image.src" :alt="a.image.alt" width="400" height="260">
           <h3>{{ a.title }}</h3>
           <p>{{ a.excerpt }}</p>
           <a href="#" class="news__more">Read more</a>

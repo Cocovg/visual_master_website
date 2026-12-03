@@ -1,6 +1,6 @@
 <template>
   <section id="fast-fair" class="fast-fair section">
-    <img class="fast-fair__bg" :src="placeholder('performer-glitch', 1600, 1000)" alt="">
+    <img class="fast-fair__bg" src="/images/pyro-hologram.png" alt="" width="1440" height="994">
 
     <RibbonPath
       :height="900"
@@ -35,10 +35,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 70% center;
   z-index: -2;
-  opacity: 0.35;
-  filter: hue-rotate(250deg) saturate(1.6) contrast(1.1);
-  mix-blend-mode: screen;
+  opacity: 0.85;
 }
 
 .fast-fair__frame {

@@ -8,7 +8,7 @@
     <div class="container reuse__grid">
       <h2 class="display reuse__title">Re-use<br>without limits</h2>
 
-      <img class="reuse__img reuse__img--a" :src="placeholder('guitar', 420, 560)" alt="" width="420" height="560">
+      <img class="reuse__img reuse__img--a" src="/images/sss-guitar.png" alt="Man playing an acoustic guitar, seen from above" width="532" height="676">
 
       <div class="reuse__copy">
         <p class="body-copy">{{ loremLong }}</p>
@@ -16,7 +16,7 @@
         <ArrowLink label="Get informed" />
       </div>
 
-      <img class="reuse__img reuse__img--b" :src="placeholder('feathers', 360, 460)" alt="" width="360" height="460">
+      <img class="reuse__img reuse__img--b" src="/images/anneke-fur.png" alt="Woman in a fur stole, seen from above" width="438" height="616">
     </div>
   </section>
 </template>
@@ -43,16 +43,15 @@
   font-size: clamp(2.25rem, 5vw, 3.75rem);
 }
 
+/* Transparent cut-outs, no frame */
 .reuse__img {
   width: 100%;
   height: auto;
-  object-fit: cover;
-  border-radius: 1rem;
-  box-shadow: 0 24px 48px -18px rgb(43 13 62 / 0.45);
+  filter: drop-shadow(0 18px 24px rgb(43 13 62 / 0.25));
 }
 
-.reuse__img--a { grid-area: a; aspect-ratio: 420 / 560; }
-.reuse__img--b { grid-area: b; aspect-ratio: 360 / 460; margin-top: 3rem; }
+.reuse__img--a { grid-area: a; }
+.reuse__img--b { grid-area: b; margin-top: -2rem; }
 .reuse__copy { grid-area: copy; }
 .reuse__copy :deep(.arrow-link) { margin-top: 0.5rem; }
 
