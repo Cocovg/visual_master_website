@@ -36,9 +36,10 @@ const nav = [
     </nav>
 
     <h1
-      class="font-display text-[clamp(3rem,15vw,5rem)] leading-[0.78] font-black tracking-[0.06em] text-frost uppercase desk:absolute desk:top-98 desk:left-140 desk:fs-100"
+      class="font-display text-[clamp(3rem,15vw,5rem)] leading-[0.78] font-black tracking-normal text-frost uppercase desk:absolute desk:top-98 desk:left-140 desk:fs-100"
     >
-      Visual<br>Master
+      <!-- per-line letter-spacing so both words match the design widths -->
+      <span class="tracking-[0.106em]">Visual</span><br>Master
     </h1>
 
     <div class="copy text-[11px] leading-[1.45] text-[#cbc8d6] desk:absolute desk:top-280 desk:left-140 desk:w-385 desk:fs-[10.5] desk:leading-[1.24]">

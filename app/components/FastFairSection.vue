@@ -28,11 +28,12 @@ const ribbon = [
     <RibbonPath :paths="ribbon" :height="784" :width="46" />
 
     <h2
-      class="relative self-start font-display text-[clamp(3rem,15vw,5rem)] leading-[0.86] font-black tracking-[0.02em] text-frost uppercase desk:absolute desk:top-192 desk:left-136 desk:fs-76"
+      class="relative isolate self-start font-display text-[clamp(3rem,15vw,5rem)] leading-[0.86] font-black tracking-[0.02em] text-frost uppercase desk:absolute desk:top-192 desk:left-136 desk:fs-76"
     >
-      Fast<br>Fair
-      <!-- big, narrow Poppins ampersand straddling both lines, tucked behind the T and R -->
-      <span class="absolute top-[-0.1em] left-[1.25em] -z-[5] origin-left scale-x-[0.8] font-body text-[2.2em] leading-none font-bold tracking-normal text-amp desk:-top-12 desk:left-192 desk:fs-176" aria-label="and">&amp;</span>
+      <!-- both words are spaced out to the same width, as in the design -->
+      <span class="tracking-[0.108em]">Fast</span><br><span class="tracking-[0.226em]">Fair</span>
+      <!-- big Inter ampersand straddling both lines, tucked behind the T and R -->
+      <span class="absolute top-[-0.1em] left-[1.25em] -z-[5] font-display text-[2.2em] leading-none font-bold tracking-normal text-amp desk:-top-24 desk:left-171 desk:fs-176" aria-label="and">&amp;</span>
     </h2>
 
     <div class="copy text-[11px] leading-[1.42] text-[#ddd3e6] desk:absolute desk:top-340 desk:left-136 desk:w-384 desk:fs-[11] desk:leading-[1.19] desk:[--para-gap:calc(var(--spacing)*13)]">
