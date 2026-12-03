@@ -9,83 +9,46 @@ const ribbon = [
 ]
 </script>
 
+<!-- Coordinates are pixels of the 1100 x 1183 design. -->
 <template>
-  <section id="without-limits" class="reuse section">
-    <div class="stage">
-      <RibbonPath :paths="ribbon" :height="1183" :width="30" />
+  <DesignStage
+    id="without-limits"
+    :height="1183"
+    class="bg-[linear-gradient(180deg,#22062e_0,#7a5a82_3rem,#d8c5d8_7rem,#ddc8da_100%)] desk:bg-[linear-gradient(180deg,#1f0325_0%,#3a1c45_8%,#7e6a87_20%,#b9a4bb_28%,#d5c2d2_36%,#d5c2d2_100%)] [&>.stage]:pt-32 desk:[&>.stage]:pt-0"
+  >
+    <RibbonPath :paths="ribbon" :height="1183" :width="30" />
 
-      <h2 class="abs display reuse__title" style="--x: 13; --y: 27; --w: 55">Re-use<br>without limits</h2>
+    <h2 class="font-display text-[clamp(2.25rem,10vw,3.5rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-143 desk:fs-66">
+      Re-use<br>without limits
+    </h2>
 
-      <img
-        class="abs reuse__person"
-        style="--x: 3; --y: 37.9; --w: 37"
-        src="/images/sss-guitar.webp"
-        alt="Man playing an acoustic guitar, seen from above"
-        width="532"
-        height="676"
-        loading="lazy"
-      >
+    <img
+      class="w-4/5 self-center desk:absolute desk:top-448 desk:left-33 desk:w-407"
+      src="/images/sss-guitar.webp"
+      alt="Man playing an acoustic guitar, seen from above"
+      width="532"
+      height="676"
+      loading="lazy"
+    >
 
-      <div class="abs copy reuse__copy" style="--x: 43.2; --y: 38; --w: 18.6">
-        <p>{{ loremLong }}</p>
-        <p>{{ loremLong }}</p>
-      </div>
-
-      <ArrowLink class="abs reuse__more" style="--x: 43.2; --y: 62.6; --w: 18.4" label="Get informed" />
-
-      <img
-        class="abs reuse__person"
-        style="--x: 64.7; --y: 25.9; --w: 30.3"
-        src="/images/anneke-fur.webp"
-        alt="Woman in a fur stole, seen from above"
-        width="438"
-        height="616"
-        loading="lazy"
-      >
+    <div class="copy text-sm leading-[1.3] text-[#4b3a5a] desk:absolute desk:top-450 desk:left-475 desk:w-205 desk:fs-[9] desk:leading-[1.11] desk:[--para-gap:calc(var(--spacing)*10)]">
+      <p>{{ loremMidPlus }}</p>
+      <p>{{ loremMidPlus }}</p>
     </div>
-  </section>
+
+    <!-- label on top, arrow underneath sitting on the ribbon -->
+    <ArrowLink
+      class="gap-4 self-start text-lg whitespace-nowrap text-ink desk:absolute desk:top-740 desk:left-475 desk:w-202 desk:flex-col desk:items-end desk:gap-12 desk:fs-26 desk:[&>span]:self-start [&_svg]:h-[1.6em] [&_svg]:w-[1.9em]"
+      label="Get informed"
+    />
+
+    <img
+      class="w-4/5 self-center desk:absolute desk:top-306 desk:left-712 desk:w-333"
+      src="/images/anneke-fur.webp"
+      alt="Woman in a fur stole, seen from above"
+      width="438"
+      height="616"
+      loading="lazy"
+    >
+  </DesignStage>
 </template>
-
-<style scoped>
-.reuse {
-  background: linear-gradient(180deg, #22062e 0%, #3c1a48 8%, #7a5a82 20%, #b79cb5 28%, #d8c5d8 36%, #ddc8da 100%);
-}
-
-.reuse .stage { aspect-ratio: 1100 / 1183; }
-
-.reuse__title {
-  font-size: calc(60 * var(--u));
-  line-height: 0.86;
-  color: var(--c-ink);
-}
-
-.reuse__person { height: auto; }
-
-.reuse__copy {
-  font-size: max(9px, calc(8.4 * var(--u)));
-  line-height: 1.3;
-  color: #2b1838;
-}
-
-/* label on top, arrow underneath sitting on the ribbon */
-.reuse__more {
-  flex-direction: column;
-  align-items: flex-end;
-  gap: calc(14 * var(--u));
-  color: var(--c-ink);
-  font-size: calc(21 * var(--u));
-  white-space: nowrap;
-}
-
-.reuse__more :deep(.arrow-link__label) { align-self: flex-start; }
-.reuse__more :deep(.arrow-link__arrow) { width: 1.9em; height: 1.6em; }
-
-@media (max-width: 899px) {
-  .reuse { background: linear-gradient(180deg, #22062e 0, #7a5a82 3rem, #d8c5d8 7rem, #ddc8da 100%); }
-  .reuse .stage { padding-top: 8rem; }
-  .reuse__title { font-size: clamp(2.25rem, 10vw, 3.5rem); }
-  .reuse__copy { font-size: 0.875rem; }
-  .reuse__more { flex-direction: row; align-items: center; gap: 1rem; font-size: 1.1rem; align-self: flex-start; }
-  .reuse__person { width: 80%; align-self: center; }
-}
-</style>

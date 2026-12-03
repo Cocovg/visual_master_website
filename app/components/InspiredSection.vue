@@ -1,9 +1,9 @@
 <script setup lang="ts">
-// Positions are % of the 1100 x 1060 design stage.
+// The cut-outs, positioned in pixels of the 1100 x 1060 design.
 const people = [
-  { src: '/images/sila-dancer.webp', alt: 'Dancer in platform shoes', width: 503, height: 670, x: 13.4, y: 20.8, w: 31.5 },
-  { src: '/images/vodafone-basketball.webp', alt: 'Basketball player dribbling', width: 411, height: 487, x: 36, y: 29, w: 25.8 },
-  { src: '/images/steve-guitar.webp', alt: 'Guitarist with a white electric guitar', width: 493, height: 960, x: 59, y: 20.5, w: 30.7 },
+  { src: '/images/sila-dancer.webp', alt: 'Dancer in platform shoes', width: 503, height: 670, place: 'desk:left-147 desk:top-221 desk:w-347' },
+  { src: '/images/vodafone-basketball.webp', alt: 'Basketball player dribbling', width: 411, height: 487, place: 'desk:left-396 desk:top-307 desk:w-284' },
+  { src: '/images/steve-guitar.webp', alt: 'Guitarist with a white electric guitar', width: 493, height: 960, place: 'desk:left-649 desk:top-217 desk:w-338' },
 ]
 
 const ribbon = [
@@ -12,59 +12,31 @@ const ribbon = [
 </script>
 
 <template>
-  <section id="get-inspired" class="inspired section">
-    <div class="stage">
-      <RibbonPath :paths="ribbon" :height="1060" :width="30" />
+  <DesignStage
+    id="get-inspired"
+    :height="1060"
+    class="bg-[linear-gradient(180deg,#cbcadf_0%,#c4bfd6_25%,#887a97_51%,#5e4769_68%,#402648_82%,#1f0325_97%)] [&>.stage]:flex-row [&>.stage]:flex-wrap [&>.stage]:items-end [&>.stage]:justify-center [&>.stage]:gap-x-[2%]"
+  >
+    <RibbonPath :paths="ribbon" :height="1060" :width="30" />
 
-      <img
-        v-for="p in people"
-        :key="p.src"
-        class="abs inspired__person"
-        :style="{ '--x': p.x, '--y': p.y, '--w': p.w }"
-        :src="p.src"
-        :alt="p.alt"
-        :width="p.width"
-        :height="p.height"
-        loading="lazy"
-      >
+    <img
+      v-for="p in people"
+      :key="p.src"
+      class="w-[32%] desk:absolute"
+      :class="p.place"
+      :src="p.src"
+      :alt="p.alt"
+      :width="p.width"
+      :height="p.height"
+      loading="lazy"
+    >
 
-      <h2 class="abs display inspired__title" style="--x: 19.5; --y: 58; --w: 38">
-        <span>Get</span>
-        <span>Inspired</span>
-      </h2>
-    </div>
-  </section>
+    <!-- dark purple letters with a light outline; "Get" sticks out past "Inspired" -->
+    <h2
+      class="flex w-full flex-col items-center font-display text-[clamp(2.5rem,12vw,4rem)] leading-[0.92] font-black text-ink uppercase [paint-order:stroke_fill] [-webkit-text-stroke:3px_#e5d5f0] desk:absolute desk:top-615 desk:left-215 desk:w-auto desk:items-end desk:fs-83 desk:[-webkit-text-stroke-width:calc(var(--spacing)*5)]"
+    >
+      <span class="desk:-mr-30">Get</span>
+      <span>Inspired</span>
+    </h2>
+  </DesignStage>
 </template>
-
-<style scoped>
-.inspired {
-  background: linear-gradient(180deg, #d4cee2 0%, #c9bfd8 25%, #9a8bab 52%, #5a4569 72%, #2a1235 88%, #1f0628 100%);
-}
-
-.inspired .stage { aspect-ratio: 1100 / 1060; }
-
-/* no extra shadow: the cut-outs carry their own soft floor shadow */
-.inspired__person { height: auto; }
-
-.inspired__title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font-size: calc(83 * var(--u));
-  line-height: 0.92;
-  letter-spacing: -0.005em;
-  color: var(--c-ink);
-  -webkit-text-stroke: calc(5 * var(--u)) #f3eef9;
-  paint-order: stroke fill;
-}
-
-/* "Get" sticks out a little past the right edge of "Inspired" */
-.inspired__title span:first-child { margin-right: calc(-30 * var(--u)); }
-
-@media (max-width: 899px) {
-  .inspired .stage { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-end; column-gap: 2%; }
-  .inspired__person { width: 32%; }
-  .inspired__title { width: 100%; align-items: center; font-size: clamp(2.5rem, 12vw, 4rem); -webkit-text-stroke-width: 3px; }
-  .inspired__title span:first-child { margin-right: 0; }
-}
-</style>

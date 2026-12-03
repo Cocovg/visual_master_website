@@ -14,109 +14,44 @@ const socials = [
   { label: 'Facebook', path: 'M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 12 2Z' },
   { label: 'LinkedIn', path: 'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.5 6.5V18H9V9.5Zm1.2-4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM11 9.5V18h2.5v-4.3c0-1.2.4-2.2 1.7-2.2s1.3 1.1 1.3 2.3V18H19v-4.8c0-2.6-1-4-3.2-4a2.8 2.8 0 0 0-2.5 1.3V9.5Z' },
 ]
+
+const heading = 'font-body text-[11px] leading-[1.2] font-semibold uppercase desk:fs-16'
+const divider = 'block h-px w-full bg-white/30 desk:absolute desk:top-200 desk:h-172 desk:w-[max(1px,calc(var(--spacing)*2))]'
 </script>
 
+<!-- Coordinates are pixels of the 1100 x 600 design. -->
 <template>
-  <footer id="contact" class="footer section">
-    <div class="stage">
-      <img class="abs footer__logo" style="--x: 11.6; --y: 24; --w: 14.4" src="/images/4dr-logo.svg" alt="4DR studios" width="538" height="186">
+  <DesignStage id="contact" as="footer" :height="600" class="bg-grape text-[#fdf3ff]">
+    <img class="w-36 desk:absolute desk:top-144 desk:left-128 desk:w-158" src="/images/4dr-logo.svg" alt="4DR studios" width="538" height="186">
 
-      <address class="abs footer__address" style="--x: 11.8; --y: 42; --w: 22">
-        Videolab<br>
-        Torenallee 20<br>
-        5617 BC Eindhoven<br>
-        The Netherlands<br>
-        <a href="tel:+31407820035">(+31)040 – 782 00 35</a><br>
-        <a href="mailto:info@4drstudios.com" class="footer__mail">info@4drstudios.com</a>
-      </address>
+    <address class="text-[11px] leading-[1.45] not-italic uppercase desk:absolute desk:top-252 desk:left-130 desk:w-242 desk:fs-[15.5] desk:leading-[1.22]">
+      Videolab<br>
+      Torenallee 20<br>
+      5617 BC Eindhoven<br>
+      The Netherlands<br>
+      <a href="tel:+31407820035" class="no-underline hover:text-frost">(+31)040 – 782 00 35</a><br>
+      <a href="mailto:info@4drstudios.com" class="underline hover:text-ribbon">info@4drstudios.com</a>
+    </address>
 
-      <span class="abs footer__divider" style="--x: 36.8; --y: 33.3" aria-hidden="true" />
+    <span :class="divider" class="desk:left-405" aria-hidden="true" />
 
-      <div class="abs footer__social" style="--x: 40.8; --y: 37; --w: 18">
-        <h3>Social media</h3>
-        <ul>
-          <li v-for="s in socials" :key="s.label">
-            <a href="#" :aria-label="s.label">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="s.path" fill="currentColor" fill-rule="evenodd" /></svg>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <span class="abs footer__divider" style="--x: 62.3; --y: 33.3" aria-hidden="true" />
-
-      <nav class="abs footer__links" style="--x: 66.1; --y: 37; --w: 26" aria-label="Footer">
-        <a v-for="l in links" :key="l.label" :href="l.href">{{ l.label }}</a>
-      </nav>
+    <div class="desk:absolute desk:top-222 desk:left-449">
+      <h3 :class="heading">Social media</h3>
+      <ul class="mt-3 flex gap-3 desk:mt-16 desk:gap-12">
+        <li v-for="s in socials" :key="s.label">
+          <a href="#" :aria-label="s.label" class="hover:text-ribbon">
+            <svg class="size-4 desk:size-[max(16px,calc(var(--spacing)*20))]" viewBox="0 0 24 24" aria-hidden="true">
+              <path :d="s.path" fill="currentColor" fill-rule="evenodd" />
+            </svg>
+          </a>
+        </li>
+      </ul>
     </div>
-  </footer>
+
+    <span :class="divider" class="desk:left-685" aria-hidden="true" />
+
+    <nav class="grid grid-flow-col grid-rows-4 justify-start gap-x-8 gap-y-3 desk:absolute desk:top-222 desk:left-727 desk:gap-x-45 desk:gap-y-15" aria-label="Footer">
+      <a v-for="l in links" :key="l.label" :href="l.href" :class="heading" class="no-underline hover:text-ribbon">{{ l.label }}</a>
+    </nav>
+  </DesignStage>
 </template>
-
-<style scoped>
-.footer {
-  background: var(--c-purple);
-  color: #f1ecfa;
-}
-
-.footer .stage { aspect-ratio: 1100 / 600; }
-
-.footer__logo { height: auto; }
-
-.footer__address {
-  font-style: normal;
-  font-size: max(10px, calc(12.5 * var(--u)));
-  line-height: 1.45;
-  text-transform: uppercase;
-}
-
-.footer__address a { text-decoration: none; }
-.footer__mail { text-decoration: underline !important; }
-
-.footer__divider {
-  width: max(1px, calc(2 * var(--u)));
-  height: 28.7%;
-  background: rgb(255 255 255 / 0.3);
-}
-
-.footer h3,
-.footer__links a {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: max(10px, calc(13 * var(--u)));
-  line-height: 1.2;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.footer__social ul {
-  list-style: none;
-  margin: calc(16 * var(--u)) 0 0;
-  padding: 0;
-  display: flex;
-  gap: calc(12 * var(--u));
-}
-
-.footer__social svg {
-  width: max(16px, calc(20 * var(--u)));
-  height: max(16px, calc(20 * var(--u)));
-}
-
-.footer__links {
-  display: grid;
-  grid-template-rows: repeat(4, auto);
-  grid-auto-flow: column;
-  justify-content: start;
-  column-gap: calc(45 * var(--u));
-  row-gap: calc(18 * var(--u));
-}
-
-.footer__links a { text-decoration: none; }
-
-.footer a:hover { color: var(--c-ribbon); }
-
-@media (max-width: 899px) {
-  .footer__logo { width: 9rem; }
-  .footer__divider { width: 100%; height: 1px; }
-  .footer__links { row-gap: 0.75rem; column-gap: 2rem; }
-}
-</style>

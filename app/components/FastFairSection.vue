@@ -5,108 +5,44 @@ const ribbon = [
 ]
 </script>
 
+<!-- Coordinates are pixels of the 1100 x 784 design. -->
 <template>
-  <section id="fast-fair" class="fast-fair section">
-    <div class="stage">
-      <img
-        class="abs fast-fair__bg"
-        style="--x: -4.3; --y: 0; --w: 112"
-        src="/images/pyro-hologram.webp"
-        alt=""
-        width="1440"
-        height="994"
-        loading="lazy"
-      >
+  <DesignStage id="fast-fair" :height="784" class="bg-[#15031f] text-white">
+    <img
+      class="absolute inset-0 -z-20 size-full object-cover opacity-45 desk:inset-auto desk:top-0 desk:left-3 desk:h-auto desk:w-1232 desk:opacity-90"
+      src="/images/pyro-hologram.webp"
+      alt=""
+      width="1440"
+      height="994"
+      loading="lazy"
+    >
 
-      <div class="abs fast-fair__frame" style="--x: 4.3; --y: 16.3; --w: 90.9" />
+    <!-- purple wash over the photo, darkest at the edges -->
+    <div
+      class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(28_6_38/0.7)_0%,rgb(28_6_38/0.1)_30%,rgb(28_6_38/0.15)_70%,rgb(28_6_38/0.6)_100%),linear-gradient(180deg,rgb(28_6_38/0.5)_0%,transparent_20%,transparent_85%,rgb(28_6_38/0.6)_100%)]"
+      aria-hidden="true"
+    />
 
-      <RibbonPath :paths="ribbon" :height="784" :width="46" />
+    <div class="hidden desk:absolute desk:top-128 desk:left-47 desk:block desk:h-569 desk:w-1000 desk:border-[max(1px,calc(var(--spacing)*1.5))] desk:border-[rgb(225_220_240/0.7)]" aria-hidden="true" />
 
-      <h2 class="abs display fast-fair__title" style="--x: 12.4; --y: 24.5; --w: 30">
-        Fast<br>Fair<span class="amp" aria-label="and">&amp;</span>
-      </h2>
+    <RibbonPath :paths="ribbon" :height="784" :width="46" />
 
-      <div class="abs copy fast-fair__copy" style="--x: 12.4; --y: 43.3; --w: 34.9">
-        <p>{{ loremLong }}</p>
-        <p>{{ loremLong }}</p>
-      </div>
+    <h2
+      class="relative self-start font-display text-[clamp(3rem,15vw,5rem)] leading-[0.86] font-black tracking-[0.02em] text-frost uppercase desk:absolute desk:top-192 desk:left-136 desk:fs-76"
+    >
+      Fast<br>Fair
+      <!-- big, narrow Poppins ampersand straddling both lines, tucked behind the T and R -->
+      <span class="absolute top-[-0.1em] left-[1.25em] -z-[5] origin-left scale-x-[0.8] font-body text-[2.2em] leading-none font-bold tracking-normal text-amp desk:-top-12 desk:left-192 desk:fs-176" aria-label="and">&amp;</span>
+    </h2>
 
-      <ArrowLink class="abs fast-fair__more" style="--x: 11.1; --y: 80.6; --w: 27" label="More results" />
+    <div class="copy text-[11px] leading-[1.42] text-[#ddd3e6] desk:absolute desk:top-340 desk:left-136 desk:w-384 desk:fs-[11] desk:leading-[1.19] desk:[--para-gap:calc(var(--spacing)*13)]">
+      <p>{{ loremXL }}</p>
+      <p>{{ loremXL }}</p>
     </div>
-  </section>
+
+    <ArrowLink
+      class="z-10 h-12 gap-4 self-start justify-between rounded-full bg-ribbon pr-4 pl-5 text-base text-ink desk:absolute desk:top-632 desk:left-122 desk:h-46 desk:w-297 desk:pr-6 desk:pl-18 desk:fs-[19.5] [&_svg]:h-[1.7em] [&_svg]:w-[2.3em]"
+      label="More results"
+    />
+  </DesignStage>
 </template>
-
-<style scoped>
-.fast-fair { background: #1c0626; }
-
-.fast-fair .stage { aspect-ratio: 1100 / 784; }
-
-.fast-fair__bg {
-  height: auto;
-  opacity: 0.9;
-  z-index: -2;
-}
-
-/* purple wash over the photo, darkest at the edges */
-.fast-fair .stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, rgb(28 6 38 / 0.7) 0%, rgb(28 6 38 / 0.1) 30%, rgb(28 6 38 / 0.15) 70%, rgb(28 6 38 / 0.6) 100%),
-    linear-gradient(180deg, rgb(28 6 38 / 0.5) 0%, transparent 20%, transparent 85%, rgb(28 6 38 / 0.6) 100%);
-}
-
-.fast-fair__frame {
-  aspect-ratio: 1000 / 569;
-  border: max(1px, calc(1.5 * var(--u))) solid rgb(225 220 240 / 0.7);
-}
-
-.fast-fair__title {
-  position: absolute;
-  font-size: calc(76 * var(--u));
-  line-height: 0.86;
-  letter-spacing: 0.02em;
-  color: #e6e6f6;
-}
-
-/* big ampersand straddling both lines, overlapping the T and R */
-.amp {
-  position: absolute;
-  left: calc(190 * var(--u));
-  top: calc(-14 * var(--u));
-  font-size: calc(168 * var(--u));
-  line-height: 1;
-  letter-spacing: 0;
-  color: #8a5ce0;
-}
-
-.fast-fair__copy {
-  font-size: max(11px, calc(9.5 * var(--u)));
-  line-height: 1.42;
-  color: #160622;
-}
-
-.fast-fair__more {
-  justify-content: space-between;
-  height: calc(46 * var(--u));
-  padding: 0 calc(10 * var(--u)) 0 calc(18 * var(--u));
-  border-radius: 999px;
-  background: var(--c-ribbon);
-  color: var(--c-ink);
-  font-size: calc(17 * var(--u));
-  z-index: 1;
-}
-
-.fast-fair__more :deep(.arrow-link__arrow) { width: 2.3em; height: 1.7em; }
-
-@media (max-width: 899px) {
-  .fast-fair__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
-  .fast-fair__frame { display: none; }
-  .fast-fair__title { position: relative; align-self: flex-start; font-size: clamp(3rem, 15vw, 5rem); }
-  .amp { font-size: 2.2em; left: 1.15em; top: -0.08em; }
-  .fast-fair__copy { color: #e8e2f2; }
-  .fast-fair__more { align-self: flex-start; height: 3rem; padding: 0 1rem 0 1.25rem; gap: 1rem; font-size: 1rem; }
-}
-</style>

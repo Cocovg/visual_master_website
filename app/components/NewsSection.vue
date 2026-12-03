@@ -14,116 +14,35 @@ const articles = images.map((image, i) => ({
 }))
 </script>
 
+<!-- Coordinates are pixels of the 1100 x 906 design. -->
 <template>
-  <section id="process" class="news section">
-    <div class="stage">
-      <h2 class="abs display news__title" style="--x: 5; --y: 14.6; --w: 60">Latest news</h2>
+  <DesignStage id="process" :height="906" class="bg-[#c8c5d6] bg-[radial-gradient(ellipse_55%_50%_at_45%_35%,#d3c4d5_0%,transparent_75%)]">
+    <h2 class="font-display text-[clamp(2.25rem,11vw,3.5rem)] leading-[0.9] font-black text-night uppercase desk:absolute desk:top-132 desk:left-55 desk:fs-80">
+      Latest news
+    </h2>
 
-      <div class="abs news__frame" style="--x: 4.7; --y: 22.6; --w: 90.9">
-        <article v-for="a in articles" :key="a.id" class="news__card">
-          <img :src="a.image.src" :alt="a.image.alt" width="260" height="216" loading="lazy">
-          <h3>{{ a.title }}</h3>
-          <p>{{ a.excerpt }}</p>
-          <span class="news__ellipsis" aria-hidden="true">…</span>
-          <a href="#" class="news__more">Read more</a>
-        </article>
-      </div>
+    <div class="flex flex-col gap-6 border border-[#6b5577] p-6 desk:absolute desk:top-205 desk:left-52 desk:grid desk:h-512 desk:w-1000 desk:grid-cols-[repeat(3,calc(var(--spacing)*231))] desk:items-center desk:gap-x-64 desk:border-[max(1px,calc(var(--spacing)*2))] desk:p-0 desk:pl-86">
+      <article
+        v-for="a in articles"
+        :key="a.id"
+        class="flex flex-col rounded-xl bg-card p-5 text-night shadow-[0_3px_8px_rgb(43_13_62/0.18)] transition-transform duration-200 hover:-translate-y-1 desk:h-414 desk:rounded-10 desk:px-20 desk:pt-18 desk:pb-22"
+      >
+        <img
+          class="aspect-[130/108] w-full self-center rounded-lg object-cover desk:h-108 desk:w-130 desk:rounded-9"
+          :src="a.image.src"
+          :alt="a.image.alt"
+          width="260"
+          height="216"
+          loading="lazy"
+        >
+        <h3 class="mt-5 mb-2 font-display text-lg leading-[1.2] font-black uppercase desk:mt-24 desk:mb-6 desk:fs-[18.5]">{{ a.title }}</h3>
+        <p class="text-sm leading-[1.25] desk:fs-[10.5]">{{ a.excerpt }}</p>
+        <span class="my-2 text-base desk:mt-12 desk:mb-0 desk:flex-1 desk:fs-10" aria-hidden="true">…</span>
+        <a
+          href="#"
+          class="grid h-10 w-32 place-items-center self-center rounded-xl bg-pill text-xs font-bold text-pill-text uppercase no-underline shadow-[0_3px_8px_rgb(43_13_62/0.2)] desk:h-40 desk:w-100 desk:rounded-12 desk:fs-[9.5]"
+        >Read more</a>
+      </article>
     </div>
-  </section>
+  </DesignStage>
 </template>
-
-<style scoped>
-.news {
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 40%, #d9c8da 0%, transparent 70%),
-    #d1c9dd;
-}
-
-.news .stage { aspect-ratio: 1100 / 906; }
-
-.news__title {
-  font-size: calc(80 * var(--u));
-  line-height: 0.9;
-  letter-spacing: -0.005em;
-  color: #24082f;
-}
-
-.news__frame {
-  aspect-ratio: 1000 / 512;
-  border: max(1px, calc(2 * var(--u))) solid #6b5577;
-  display: grid;
-  grid-template-columns: repeat(3, calc(231 * var(--u)));
-  justify-content: space-evenly;
-  align-items: center;
-}
-
-.news__card {
-  display: flex;
-  flex-direction: column;
-  height: calc(414 * var(--u));
-  padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(22 * var(--u));
-  border-radius: calc(10 * var(--u));
-  background: var(--c-card);
-  box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(43 13 62 / 0.18);
-  color: #1e0a2c;
-  transition: transform 0.2s ease;
-}
-
-.news__card:hover { transform: translateY(-4px); }
-
-.news__card img {
-  align-self: center;
-  width: calc(130 * var(--u));
-  height: calc(108 * var(--u));
-  object-fit: cover;
-  border-radius: calc(9 * var(--u));
-}
-
-.news__card h3 {
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: calc(16 * var(--u));
-  line-height: 1.2;
-  margin: calc(24 * var(--u)) 0 calc(6 * var(--u));
-}
-
-.news__card p {
-  font-size: max(10px, calc(10.5 * var(--u)));
-  line-height: 1.25;
-  margin: 0;
-}
-
-.news__ellipsis {
-  font-size: calc(10 * var(--u));
-  margin-top: calc(12 * var(--u));
-  flex: 1;
-}
-
-.news__more {
-  align-self: center;
-  display: grid;
-  place-items: center;
-  width: calc(100 * var(--u));
-  height: calc(40 * var(--u));
-  border-radius: calc(12 * var(--u));
-  background: #f6f6fa;
-  color: #8a8aa0;
-  font-size: max(9px, calc(9.5 * var(--u)));
-  font-weight: 700;
-  text-transform: uppercase;
-  text-decoration: none;
-  box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(43 13 62 / 0.2);
-}
-
-@media (max-width: 899px) {
-  .news__title { font-size: clamp(2.25rem, 11vw, 3.5rem); }
-  .news__frame { aspect-ratio: auto; display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem; }
-  .news__card { height: auto; padding: 1.25rem; border-radius: 0.75rem; }
-  .news__card img { width: 100%; height: auto; aspect-ratio: 130 / 108; border-radius: 0.5rem; }
-  .news__card h3 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
-  .news__card p { font-size: 0.875rem; }
-  .news__ellipsis { font-size: 1rem; margin: 0.5rem 0 1rem; }
-  .news__more { width: 8rem; height: 2.5rem; border-radius: 0.75rem; font-size: 0.75rem; }
-}
-</style>

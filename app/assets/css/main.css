@@ -1,95 +1,70 @@
-:root {
-  --c-ribbon: #c3dcf4;
-  --c-title-blue: #c8def5;
-  --c-ink: #2a0b4d;
-  --c-night: #1f0628;
-  --c-purple: #7b45b8;
-  --c-card: #bfd9f2;
-  --c-white: #ffffff;
+@import "tailwindcss";
 
-  --font-display: 'Inter', system-ui, sans-serif;
-  --font-body: 'Poppins', system-ui, sans-serif;
+/* ------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
-  /* The design is laid out on a 1100-unit-wide grid; 1u = 1/1100 of the stage width */
-  --u: calc(100cqw / 1100);
-}
+  /* colours sampled from the design */
+  --color-ribbon: #c2dbf4;     /* the light-blue ribbon */
+  --color-frost: #c2dbf4;      /* light-blue headings, nav, links (same blue as the ribbon) */
+  --color-ink: #220242;        /* dark purple headings, links & arrows */
+  --color-night: #1f0325;      /* darkest section background */
+  --color-grape: #7f46b9;      /* footer purple */
+  --color-amp: #8042b7;        /* the Fast & Fair ampersand */
+  --color-card: #bed9f2;       /* news cards */
+  --color-pill: #f0f1f2;       /* white pill buttons */
+  --color-pill-text: #8fa0ab;  /* grey-blue text on the pill buttons */
 
-*, *::before, *::after { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font-family: var(--font-body);
-  line-height: 1.5;
-  color: var(--c-ink);
-  background: var(--c-night);
-  -webkit-font-smoothing: antialiased;
-}
-
-img { display: block; max-width: 100%; }
-
-a { color: inherit; }
-
-/* Heavy uppercase headings */
-.display {
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.9;
-  letter-spacing: -0.01em;
-  margin: 0;
-}
-
-/* Small justified copy blocks, as in the design */
-.copy p {
-  margin: 0 0 1.2em;
-  text-align: justify;
-  hyphens: auto;
+  /* "desk" = the free-form desktop layout; below it the page stacks into one column */
+  --breakpoint-desk: 56.25rem; /* 900px */
 }
 
 /* ------------------------------------------------------------------
-   Sections reproduce the design as a "stage": a box with the design's
-   aspect ratio whose children are placed with percentages taken from it.
-   --x / --y / --w are % of the stage width / height / width.
+   Design stage
+   Each section's content sits in a .stage with the design's aspect ratio.
+   From the desk breakpoint up, Tailwind's spacing unit is redefined as
+   1/1100 of the stage width, so spacing utilities read as pixels of the
+   1100-wide design: desk:left-489 desk:top-6 desk:w-605 desk:h-46 ...
    ------------------------------------------------------------------ */
-.section {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.stage {
+@utility stage {
   position: relative;
   width: 100%;
   max-width: 1600px;
-  margin: 0 auto;
+  margin-inline: auto;
   container-type: inline-size;
+
+  @media (width >= 56.25rem) { /* = --breakpoint-desk */
+    --spacing: calc(100cqw / 1100);
+  }
 }
 
-.abs {
-  position: absolute;
-  left: calc(var(--x, 0) * 1%);
-  top: calc(var(--y, 0) * 1%);
-  width: calc(var(--w) * 1%);
+/* Font size in design pixels (desk only), never below 9px: desk:fs-95, desk:fs-[9.5] */
+@utility fs-* {
+  font-size: max(9px, calc(var(--spacing) * --value(number, [number])));
 }
 
-/* Below this width the free-form layout is stacked into a normal column */
-@media (max-width: 899px) {
-  .stage {
-    aspect-ratio: auto !important;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    padding: 4rem 1.5rem;
+/* Small justified copy blocks, as in the design. Set --para-gap to change the space between paragraphs. */
+@utility copy {
+  & p {
+    margin-bottom: var(--para-gap, 1.2em);
+    text-align: justify;
   }
-
-  .abs {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: auto;
+  & p:last-child {
+    margin-bottom: 0;
   }
+}
 
-  .ribbon { display: none; }
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    line-height: 1.5;
+    color: var(--color-ink);
+    background: var(--color-night);
+    -webkit-font-smoothing: antialiased;
+  }
 }
