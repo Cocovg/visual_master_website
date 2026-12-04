@@ -25,7 +25,7 @@ const ribbon = [
 
     <div class="hidden desk:absolute desk:top-128 desk:left-47 desk:block desk:h-569 desk:w-1000 desk:border-[max(1px,calc(var(--spacing)*1.5))] desk:border-[rgb(225_220_240/0.7)]" aria-hidden="true" />
 
-    <RibbonPath :paths="ribbon" :height="784" :width="46" />
+    <RibbonPath :paths="ribbon" :height="784" />
 
     <h2
       class="relative isolate self-start font-display text-[clamp(3rem,15vw,5rem)] leading-[0.86] font-black tracking-[0.02em] text-frost uppercase desk:absolute desk:top-192 desk:left-136 desk:fs-76"

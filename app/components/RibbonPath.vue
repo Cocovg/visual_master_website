@@ -4,13 +4,16 @@
 // so they line up with the stage and scale with it. Desktop only.
 //
 // The ribbon draws itself in as you scroll through its section: it starts when the
-// section's top reaches 90% down the screen and is complete when the section's bottom
-// is 60% down. Every path uses pathLength="1", so the dash offset is just 1 - progress.
+// section's top reaches the middle of the screen and is complete when the section's
+// bottom does, so the drawing keeps pace with the middle of the screen.
+// Every path uses pathLength="1", so the dash offset is just 1 - progress.
 const props = defineProps<{
   paths: string[]
   height: number
-  width?: number
 }>()
+
+// Every ribbon has the same thickness: 46 design px, the height of the "More results" button.
+const RIBBON_WIDTH = 46
 
 const svg = ref<SVGSVGElement | null>(null)
 const progress = ref(1) // fully drawn without JavaScript (SSR) and with reduced motion
@@ -22,7 +25,7 @@ function update() {
   if (!el) return
   const rect = el.getBoundingClientRect()
   const vh = window.innerHeight
-  const p = (vh * 0.9 - rect.top) / (rect.height + vh * 0.3)
+  const p = (vh * 0.5 - rect.top) / rect.height
   progress.value = Math.min(1, Math.max(0, p))
 }
 
@@ -58,7 +61,7 @@ onBeforeUnmount(() => {
       :d="d"
       fill="none"
       class="stroke-ribbon"
-      :stroke-width="props.width ?? 30"
+      :stroke-width="RIBBON_WIDTH"
       stroke-linecap="round"
       stroke-linejoin="round"
       pathLength="1"

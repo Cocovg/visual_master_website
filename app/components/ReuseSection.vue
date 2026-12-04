@@ -3,7 +3,7 @@ const ribbon = [
   // from the top right, past the woman, out to the right
   'M 1500 120 L 1110 175 C 990 190, 890 235, 865 320 C 840 420, 935 520, 1000 615 C 1050 690, 1080 750, 1110 790 L 1300 1100',
   // from the left, behind the guitarist, through the arrow and back out right
-  'M -400 495 L -10 495 C 110 480, 195 525, 210 620 C 225 760, 250 900, 320 1020 C 360 1085, 395 1060, 412 960 C 440 840, 475 805, 560 805 L 860 805 C 925 805, 925 852, 862 882 C 760 932, 652 980, 652 1050 C 652 1112, 762 1132, 902 1122 C 1002 1112, 1062 1062, 1110 1000 L 1400 700',
+  'M -400 495 L -10 495 C 110 480, 195 525, 210 620 C 225 760, 250 900, 320 1020 C 360 1085, 395 1060, 412 960 C 440 843, 475 808, 560 808 L 860 808 C 925 808, 925 852, 862 882 C 760 932, 652 980, 652 1050 C 652 1112, 762 1132, 902 1122 C 1002 1112, 1062 1062, 1110 1000 L 1400 700',
   // second loop down the left edge
   'M -400 640 L -10 640 C 60 700, 100 900, 140 1050 C 160 1120, 200 1180, 240 1200',
 ]
@@ -20,7 +20,7 @@ const { target: section, reveal } = useReveal()
     :height="1183"
     class="bg-[linear-gradient(180deg,#22062e_0,#7a5a82_3rem,#d8c5d8_7rem,#ddc8da_100%)] desk:bg-[linear-gradient(180deg,#1f0325_0%,#3a1c45_8%,#7e6a87_20%,#b9a4bb_28%,#d5c2d2_36%,#d5c2d2_100%)] [&>.stage]:pt-32 desk:[&>.stage]:pt-0"
   >
-    <RibbonPath :paths="ribbon" :height="1183" :width="30" />
+    <RibbonPath :paths="ribbon" :height="1183" />
 
     <h2 class="font-display text-[clamp(2.25rem,10vw,3.5rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-143 desk:fs-66">
       Re-use<br>without limits
@@ -43,7 +43,7 @@ const { target: section, reveal } = useReveal()
 
     <!-- label on top, arrow underneath sitting on the ribbon -->
     <ArrowLink
-      class="gap-4 self-start text-lg whitespace-nowrap text-ink desk:absolute desk:top-740 desk:left-475 desk:w-202 desk:flex-col desk:items-end desk:gap-12 desk:fs-26 desk:[&>span]:self-start [&_svg]:h-[1.6em] [&_svg]:w-[1.9em]"
+      class="gap-4 self-start text-lg whitespace-nowrap text-ink desk:absolute desk:top-736 desk:left-475 desk:w-202 desk:flex-col desk:items-end desk:gap-9 desk:fs-26 desk:[&>span]:self-start [&_svg]:h-[1.6em] [&_svg]:w-[1.9em]"
       label="Get informed"
     />
 
