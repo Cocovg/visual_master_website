@@ -5,6 +5,7 @@
     <FastFairSection />
     <ReuseSection />
     <ThinkBeyondSection />
-    <NewsSection />
+    <!-- Latest news is hidden for now; uncomment to bring it back. -->
+    <!-- <NewsSection /> -->
   </div>
 </template>

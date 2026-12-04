@@ -53,10 +53,5 @@ const nav = [
         <path d="M4 4l16 12L36 4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </a>
-
-    <a
-      href="#contact"
-      class="fixed right-4 bottom-4 z-10 grid h-10 place-items-center rounded-xl bg-pill px-5 text-[10px] font-semibold text-pill-text uppercase no-underline shadow-[0_4px_14px_rgb(43_13_62/0.25)] desk:absolute desk:top-597 desk:left-955 desk:h-41 desk:w-108 desk:rounded-12 desk:px-0 desk:fs-11"
-    >Let's chat</a>
   </DesignStage>
 </template>
