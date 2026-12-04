@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const nav = [
-  { label: 'Fast & Fair', href: '#fast-fair' },
+  { label: 'Fast & Fair', href: '/fast-fair' },
   { label: 'Without Limits', href: '#without-limits' },
   { label: 'Think Beyond', href: '#think-beyond' },
   { label: 'Process', href: '#process' },

@@ -19,7 +19,7 @@ const arrowStyle = computed(() => {
 </script>
 
 <template>
-  <a ref="link" :href="to" class="group inline-flex items-center font-display font-extrabold uppercase no-underline">
+  <NuxtLink ref="link" :to="to" class="group inline-flex items-center font-display font-extrabold uppercase no-underline">
     <span>{{ label }}</span>
     <svg
       class="h-[1.2em] w-[1.6em] flex-none transition-[transform,translate] [transition-duration:500ms,200ms] ease-out group-hover:translate-x-[5px] group-focus-visible:translate-x-[5px] desk:[transform:translateX(var(--arrow-offset,0px))]"
@@ -29,5 +29,5 @@ const arrowStyle = computed(() => {
     >
       <path d="M3 15h31M22 4l12 11-12 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
-  </a>
+  </NuxtLink>
 </template>

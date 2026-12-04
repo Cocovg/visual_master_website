@@ -4,5 +4,6 @@
       <slot />
     </main>
     <SiteFooter />
+    <BackToTop />
   </div>
 </template>

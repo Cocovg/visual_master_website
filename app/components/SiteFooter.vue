@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const links = [
-  { label: 'Home', href: '#' },
-  { label: 'Fast & Fair', href: '#fast-fair' },
-  { label: 'Without Limits', href: '#without-limits' },
-  { label: 'Think Beyond', href: '#think-beyond' },
+  { label: 'Home', href: '/' },
+  { label: 'Fast & Fair', href: '/fast-fair' },
+  { label: 'Without Limits', href: '/#without-limits' },
+  { label: 'Think Beyond', href: '/#think-beyond' },
   { label: 'Process', href: '#process' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -51,7 +51,7 @@ const divider = 'block h-px w-full bg-white/30 desk:absolute desk:top-200 desk:h
     <span :class="divider" class="desk:left-685" aria-hidden="true" />
 
     <nav class="grid grid-flow-col grid-rows-4 justify-start gap-x-8 gap-y-3 desk:absolute desk:top-222 desk:left-727 desk:gap-x-45 desk:gap-y-15" aria-label="Footer">
-      <a v-for="l in links" :key="l.label" :href="l.href" :class="heading" class="no-underline hover:text-ribbon">{{ l.label }}</a>
+      <NuxtLink v-for="l in links" :key="l.label" :to="l.href" :class="heading" class="no-underline hover:text-ribbon">{{ l.label }}</NuxtLink>
     </nav>
   </DesignStage>
 </template>

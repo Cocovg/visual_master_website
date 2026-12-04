@@ -1,0 +1,25 @@
+<script setup lang="ts">
+// Page title and the two introduction columns. Coordinates are pixels of the 1100 x 565 design.
+const { target: section, reveal } = useReveal({ threshold: 0.3, repeat: true })
+</script>
+
+<template>
+  <DesignStage id="introduction" ref="section" :height="565" class="bg-night">
+    <h1
+      class="font-display text-[clamp(3rem,14vw,5rem)] leading-none font-black tracking-[-0.01em] whitespace-nowrap text-frost uppercase desk:absolute desk:top-49 desk:left-133 desk:fs-145"
+      :class="reveal('translate-y-[30%]')"
+    >
+      Fast &amp; Fair
+    </h1>
+
+    <div
+      v-for="i in [0, 1]"
+      :key="i"
+      class="copy font-display text-sm leading-[1.4] text-[#8b7a9c] desk:absolute desk:top-234 desk:w-384 desk:fs-[10.3] desk:leading-[1.26] desk:text-[#7a6a8c] desk:[--para-gap:calc(var(--spacing)*13)]"
+      :class="[i ? 'desk:left-570' : 'desk:left-138', reveal('translate-y-[12%]', i ? 'delay-300' : 'delay-150')]"
+    >
+      <p>{{ loremIntroA }}</p>
+      <p>{{ loremIntroB }}</p>
+    </div>
+  </DesignStage>
+</template>

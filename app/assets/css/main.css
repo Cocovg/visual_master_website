@@ -27,6 +27,13 @@
     from { transform: translateY(100%); }
     to { transform: translateY(0); }
   }
+
+  /* Fast & Fair header photo settles from a slight zoom on load */
+  --animate-zoom-in: zoom-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes zoom-in {
+    from { scale: 1.12; }
+    to { scale: 1; }
+  }
 }
 
 /* ------------------------------------------------------------------

@@ -1,0 +1,43 @@
+<script setup lang="ts">
+// Header photo of the Fast & Fair page with the site menu on top.
+// Coordinates are pixels of the 1100 x 435 design.
+const nav = [
+  { label: 'Introduction', href: '/' },
+  { label: 'Fast & Fair', href: '/fast-fair' },
+  { label: 'Without Limits', href: '/#without-limits' },
+  { label: 'Think Beyond', href: '/#think-beyond' },
+  { label: 'Process', href: '#process' },
+  { label: 'Contact', href: '#contact' },
+]
+</script>
+
+<template>
+  <DesignStage :height="435" class="bg-black">
+    <!-- the photo eases in from slightly zoomed when the page opens -->
+    <img
+      class="absolute inset-0 -z-10 size-full object-cover motion-safe:animate-zoom-in"
+      src="/images/ff-hero.webp"
+      alt="Performer on a green-screen stage next to a list of recorded takes"
+      width="1440"
+      height="568"
+      fetchpriority="high"
+    >
+    <!-- keeps the menu readable over the bright screen -->
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(270deg,rgb(0_0_0/0.35)_0%,transparent_35%)]" aria-hidden="true" />
+
+    <nav
+      class="flex flex-wrap justify-end gap-x-4 gap-y-1.5 desk:absolute desk:top-44 desk:right-51 desk:flex-col desk:items-end desk:gap-8"
+      aria-label="Main"
+    >
+      <NuxtLink
+        v-for="item in nav"
+        :key="item.label"
+        :to="item.href"
+        class="font-display text-[11px] leading-[1.3] font-bold text-white uppercase no-underline hover:text-frost desk:fs-15 [&.router-link-exact-active]:text-frost"
+      >{{ item.label }}</NuxtLink>
+    </nav>
+
+    <!-- keeps the stacked mobile layout tall enough to show the photo -->
+    <div class="aspect-[1440/568] desk:hidden" aria-hidden="true" />
+  </DesignStage>
+</template>
