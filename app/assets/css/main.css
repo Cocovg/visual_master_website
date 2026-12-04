@@ -53,13 +53,16 @@
   font-size: max(9px, calc(var(--spacing) * --value(number, [number])));
 }
 
-/* Moves an element with the scroll position of its section (see useScrollProgress).
-   --drift-x / --drift-y / --drift-rot are how far it moves at either end of the scroll;
-   it sits exactly in place when the section is centred on screen. */
-@utility scroll-drift {
-  translate: calc(var(--drift-x, 0%) * var(--scroll, 0)) calc(var(--drift-y, 0%) * var(--scroll, 0));
-  rotate: calc(var(--drift-rot, 0deg) * var(--scroll, 0));
-  will-change: translate, rotate;
+/* Think Beyond photos bob gently over their frames.
+   Set --float-x, --float-y and --float-rot per photo so each drifts its own way,
+   and --float-time / --float-delay so they drift out of step.
+   (A utility, not a theme value, so those variables are read on the element itself.) */
+@keyframes float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: var(--float-x, 0) var(--float-y, -3.5%); rotate: var(--float-rot, 0.6deg); }
+}
+@utility animate-float {
+  animation: float var(--float-time, 6s) ease-in-out var(--float-delay, 0s) infinite;
 }
 
 /* Small justified copy blocks, as in the design. Set --para-gap to change the space between paragraphs. */
