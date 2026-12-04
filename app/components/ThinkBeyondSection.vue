@@ -38,6 +38,7 @@ const ribbon = [
     <ArrowLink
       class="gap-4 self-start text-lg text-frost desk:absolute desk:top-498 desk:left-447 desk:w-276 desk:flex-col desk:items-end desk:gap-7 desk:fs-30 desk:[&>span]:self-start [&_svg]:h-[1.3em] [&_svg]:w-[1.6em] desk:[&_svg]:text-night"
       label="Get informed"
+      :slide="230"
     />
   </DesignStage>
 </template>

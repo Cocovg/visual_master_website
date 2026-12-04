@@ -9,7 +9,8 @@ const ribbon = [
 ]
 
 // Both photos slide in from outside the frame: the guitarist from the left, the woman from the right.
-const { target: section, reveal } = useReveal()
+// It plays again every time you come back to this section.
+const { target: section, reveal } = useReveal({ repeat: true })
 </script>
 
 <!-- Coordinates are pixels of the 1100 x 1183 design. -->
@@ -45,6 +46,7 @@ const { target: section, reveal } = useReveal()
     <ArrowLink
       class="gap-4 self-start text-lg whitespace-nowrap text-ink desk:absolute desk:top-736 desk:left-475 desk:w-202 desk:flex-col desk:items-end desk:gap-9 desk:fs-26 desk:[&>span]:self-start [&_svg]:h-[1.6em] [&_svg]:w-[1.9em]"
       label="Get informed"
+      :slide="160"
     />
 
     <img

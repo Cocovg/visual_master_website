@@ -1,12 +1,18 @@
-// Moves elements into place the first time their section scrolls into view.
+// Moves elements into place when their section scrolls into view.
 //
-//   const { target, reveal } = useReveal()
+//   const { target, reveal } = useReveal({ repeat: true })
 //   <DesignStage ref="target"> ... <img :class="reveal('-translate-x-[120%]', 'delay-150')">
 //
 // `from` is the Tailwind classes for the start position (it also fades in from 0).
 // Before hydration, without JavaScript, or with reduced motion, elements simply stay in place.
 // Hiding happens instantly; only the move into place is animated.
-export function useReveal(threshold = 0.25) {
+//
+// threshold: how much of the section must be on screen before it plays (default a quarter).
+// repeat: play again every time you come back; otherwise it plays only the first time.
+// resetBelow: with repeat, the elements reset once less than this much of the section is on
+// screen (default 0: once it has left completely). Use more for a section that never fully
+// leaves the screen, such as one just below the hero.
+export function useReveal({ threshold = 0.25, repeat = false, resetBelow = 0 } = {}) {
   const target = ref<HTMLElement | { $el: HTMLElement } | null>(null)
   const armed = ref(false)
   const shown = ref(false)
@@ -18,11 +24,15 @@ export function useReveal(threshold = 0.25) {
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     armed.value = true
     observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) {
+      if (!entry) return
+      if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
         shown.value = true
-        observer?.disconnect()
+        if (!repeat) observer?.disconnect()
       }
-    }, { threshold })
+      else if (repeat && (!entry.isIntersecting || entry.intersectionRatio < resetBelow)) {
+        shown.value = false
+      }
+    }, { threshold: [0, resetBelow, threshold] })
     // wait a frame so the start position is painted before the transition can run
     requestAnimationFrame(() => observer?.observe(el))
   })

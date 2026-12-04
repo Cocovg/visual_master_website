@@ -44,6 +44,7 @@ const ribbon = [
     <ArrowLink
       class="z-10 h-12 gap-4 self-start justify-between rounded-full bg-ribbon pr-4 pl-5 text-base text-ink desk:absolute desk:top-632 desk:left-122 desk:h-46 desk:w-297 desk:pr-6 desk:pl-18 desk:fs-[19.5] [&_svg]:h-[1.7em] [&_svg]:w-[2.3em]"
       label="More results"
+      :slide="65"
     />
   </DesignStage>
 </template>
