@@ -12,8 +12,11 @@ const nav = [
 <template>
   <DesignStage
     :height="661"
-    class="bg-[#7d7598] bg-[radial-gradient(ellipse_40%_65%_at_50%_68%,#9a918f_0%,rgb(154_145_143/0)_75%)]"
+    class="bg-[#7d7598]"
   >
+    <!-- drifting, colour-shifting background (see hero-sky in main.css) -->
+    <div class="hero-sky absolute inset-0 -z-10" aria-hidden="true" />
+
     <img
       class="order-5 w-full motion-safe:animate-slide-up drop-shadow-[0_20px_30px_rgb(43_13_62/0.3)] desk:absolute desk:-top-1 desk:left-461 desk:w-634"
       src="/images/anneke-hero.webp"
