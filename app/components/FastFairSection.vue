@@ -7,7 +7,7 @@ const ribbon = [
 
 <!-- Coordinates are pixels of the 1100 x 784 design. -->
 <template>
-  <DesignStage id="fast-fair" :height="784" class="bg-[#15031f] text-white">
+  <DesignStage id="fast-fair" :height="784" class="bg-night text-white">
     <img
       class="absolute inset-0 -z-20 size-full object-cover opacity-45 desk:inset-auto desk:top-0 desk:left-3 desk:h-auto desk:w-1232 desk:opacity-90"
       src="/images/pyro-hologram.webp"
@@ -17,9 +17,10 @@ const ribbon = [
       loading="lazy"
     >
 
-    <!-- purple wash over the photo, darkest at the edges -->
+    <!-- purple wash over the photo, darkest at the edges; the top and bottom fade fully into the
+         same purple the sections above and below end in, so there is no visible seam -->
     <div
-      class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(28_6_38/0.7)_0%,rgb(28_6_38/0.1)_30%,rgb(28_6_38/0.15)_70%,rgb(28_6_38/0.6)_100%),linear-gradient(180deg,rgb(28_6_38/0.5)_0%,transparent_20%,transparent_85%,rgb(28_6_38/0.6)_100%)]"
+      class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(31_3_37/0.7)_0%,rgb(31_3_37/0.1)_30%,rgb(31_3_37/0.15)_70%,rgb(31_3_37/0.6)_100%),linear-gradient(180deg,rgb(31_3_37)_0%,rgb(31_3_37/0.5)_8%,transparent_22%,transparent_80%,rgb(31_3_37/0.6)_92%,rgb(31_3_37)_100%)]"
       aria-hidden="true"
     />
 
