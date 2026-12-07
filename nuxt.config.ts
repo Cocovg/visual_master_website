@@ -7,6 +7,8 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [tailwindcss()],
+    // pre-bundle three.js for the 3D models so the dev server doesn't re-optimise on first visit
+    optimizeDeps: { include: ['three', 'three/examples/jsm/loaders/GLTFLoader.js'] },
   },
   app: {
     head: {

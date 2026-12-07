@@ -45,6 +45,7 @@ const { target: section, reveal } = useReveal({ repeat: true })
     <!-- label on top, arrow underneath sitting on the ribbon -->
     <ArrowLink
       class="gap-4 self-start text-lg whitespace-nowrap text-ink desk:absolute desk:top-736 desk:left-475 desk:w-202 desk:flex-col desk:items-end desk:gap-9 desk:fs-26 desk:[&>span]:self-start [&_svg]:h-[1.6em] [&_svg]:w-[1.9em]"
+      to="/without-limits"
       label="Get informed"
       :slide="160"
     />

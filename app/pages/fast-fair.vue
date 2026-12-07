@@ -4,7 +4,7 @@ useHead({ title: 'Fast & Fair – Visual Master' })
 
 <template>
   <div>
-    <FastFairHero />
+    <PageHero src="/images/ff-hero.webp" alt="Performer on a green-screen stage next to a list of recorded takes" />
     <FastFairIntro />
     <FastFairCards />
     <FastFairExplore />
