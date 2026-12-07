@@ -4,10 +4,17 @@
 const title = useReveal({ threshold: 0.3, repeat: true })
 const clip = useReveal({ threshold: 0.3, repeat: true })
 const columns = useReveal({ threshold: 0.3, repeat: true })
+
+// The ribbon flows in from the left, dips behind Anneke and rises again off the right edge.
+const ribbon = [
+  'M -60 700 C -53 699, -34 695, -21 692 C -8 689, 5 686, 18 683 C 31 680, 44 677, 57 675 C 70 672, 83 670, 97 668 C 110 666, 123 665, 136 664 C 149 663, 163 663, 176 663 C 189 664, 202 665, 215 666 C 229 668, 242 670, 255 673 C 268 676, 280 679, 293 683 C 306 686, 319 690, 331 695 C 344 699, 356 704, 369 709 C 381 714, 393 719, 405 725 C 417 731, 428 737, 440 744 C 451 751, 462 758, 473 766 C 484 773, 495 781, 505 789 C 516 797, 526 806, 537 814 C 548 822, 558 830, 569 837 C 580 845, 591 853, 602 860 C 614 867, 625 874, 637 880 C 648 887, 660 893, 672 899 C 684 905, 695 911, 708 917 C 720 922, 732 927, 745 931 C 757 936, 770 940, 783 942 C 795 945, 808 947, 822 949 C 835 950, 848 950, 861 950 C 874 950, 888 949, 901 948 C 914 946, 927 944, 940 942 C 953 940, 966 937, 979 933 C 992 930, 1005 926, 1017 922 C 1030 918, 1042 913, 1055 909 C 1067 904, 1079 898, 1091 893 C 1104 887, 1116 881, 1127 875 C 1139 870, 1155 863, 1160 860',
+]
 </script>
 
 <template>
   <DesignStage id="introduction" :height="1359" class="bg-night">
+    <RibbonPath :paths="ribbon" :height="1359" />
+
     <!-- the title and introduction play together -->
     <div :ref="title.target" class="pointer-events-none absolute inset-x-0 top-0 h-[32%]" aria-hidden="true" />
     <h1
