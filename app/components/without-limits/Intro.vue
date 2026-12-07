@@ -1,13 +1,13 @@
 <script setup lang="ts">
 // Page title, introduction, the turning "microwave" clip of Anneke and two text columns.
-// Coordinates are pixels of the 1100 x 1555 design.
+// Coordinates are pixels of the 1100 x 1359 design.
 const title = useReveal({ threshold: 0.3, repeat: true })
 const clip = useReveal({ threshold: 0.3, repeat: true })
 const columns = useReveal({ threshold: 0.3, repeat: true })
 </script>
 
 <template>
-  <DesignStage id="introduction" :height="1555" class="bg-night">
+  <DesignStage id="introduction" :height="1359" class="bg-night">
     <!-- the title and introduction play together -->
     <div :ref="title.target" class="pointer-events-none absolute inset-x-0 top-0 h-[32%]" aria-hidden="true" />
     <h1
@@ -28,7 +28,7 @@ const columns = useReveal({ threshold: 0.3, repeat: true })
     </div>
 
     <!-- Anneke turning in the fur stole: a seamless transparent loop that plays forward and back (a still frame with reduced motion) -->
-    <div :ref="clip.target" class="w-3/5 self-center desk:absolute desk:top-645 desk:left-433 desk:w-320">
+    <div :ref="clip.target" class="w-1/2 self-center desk:absolute desk:top-600 desk:left-392 desk:w-260">
       <picture :class="clip.reveal('scale-90')" class="block">
         <source srcset="/images/anneke-microwave-poster.webp" media="(prefers-reduced-motion: reduce)">
         <img
@@ -46,7 +46,7 @@ const columns = useReveal({ threshold: 0.3, repeat: true })
     <div
       v-for="i in [0, 1]"
       :key="i"
-      class="copy font-display text-sm leading-[1.4] text-[#8b7a9c] desk:absolute desk:top-1259 desk:w-392 desk:fs-[10.3] desk:leading-[1.26] desk:text-[#7a6a8c] desk:[--para-gap:calc(var(--spacing)*12)]"
+      class="copy font-display text-sm leading-[1.4] text-[#8b7a9c] desk:absolute desk:top-1063 desk:w-392 desk:fs-[10.3] desk:leading-[1.26] desk:text-[#7a6a8c] desk:[--para-gap:calc(var(--spacing)*12)]"
       :class="[i ? 'desk:left-560' : 'desk:left-128', columns.reveal('translate-y-[12%]', i ? 'delay-300' : 'delay-150')]"
     >
       <p>{{ loremIntroA }}</p>
