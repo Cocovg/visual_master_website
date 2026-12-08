@@ -41,6 +41,7 @@ const ribbon = [
 
     <!-- dark purple letters with a light outline; "Get" sticks out past "Inspired" -->
     <h2
+      v-dither
       class="flex w-full flex-col items-center font-display text-[clamp(2.5rem,12vw,4rem)] leading-[0.92] font-black text-ink uppercase [paint-order:stroke_fill] [-webkit-text-stroke:3px_#e5d5f0] desk:absolute desk:top-615 desk:left-215 desk:w-auto desk:items-end desk:fs-83 desk:[-webkit-text-stroke-width:calc(var(--spacing)*5)]"
     >
       <span class="desk:-mr-30">Get</span>

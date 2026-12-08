@@ -39,6 +39,7 @@ const nav = [
     </nav>
 
     <h1
+      v-dither
       class="font-display text-[clamp(3rem,15vw,5rem)] leading-[0.78] font-black tracking-normal text-frost uppercase desk:absolute desk:top-98 desk:left-140 desk:fs-100"
     >
       <!-- per-line letter-spacing so both words match the design widths -->

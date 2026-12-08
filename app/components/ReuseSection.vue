@@ -23,7 +23,7 @@ const { target: section, reveal } = useReveal({ repeat: true })
   >
     <RibbonPath :paths="ribbon" :height="1183" />
 
-    <h2 class="font-display text-[clamp(2.25rem,10vw,3.5rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-143 desk:fs-66">
+    <h2 v-dither class="font-display text-[clamp(2.25rem,10vw,3.5rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-143 desk:fs-66">
       Re-use<br>without limits
     </h2>
 

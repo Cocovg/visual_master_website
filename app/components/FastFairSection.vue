@@ -29,6 +29,7 @@ const ribbon = [
     <RibbonPath :paths="ribbon" :height="784" />
 
     <h2
+      v-dither
       class="relative isolate self-start font-display text-[clamp(3rem,15vw,5rem)] leading-[0.86] font-black tracking-[0.02em] text-frost uppercase desk:absolute desk:top-192 desk:left-136 desk:fs-76"
     >
       <!-- both words are spaced out to the same width, as in the design -->
