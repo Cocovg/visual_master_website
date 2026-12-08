@@ -102,6 +102,32 @@
   }
 }
 
+/* Landing menu, "glide": the items slide in one after another, fading up from grey.
+   While you point at one, it glides aside and lights up, and its neighbours follow
+   a little, in a wave that spreads out from it. Set per item:
+   --i = its place in the list, --d = how far it is from the item you point at.
+   The nav gets data-active while an item is pointed at; that item gets data-current. */
+@keyframes glide-in {
+  0%   { translate: -3em 0; opacity: 0; }
+  45%  { opacity: 0.35; }
+  100% { translate: 0 0; opacity: 1; }
+}
+@utility glide-item {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: glide-in 1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.3s + var(--i, 0) * 90ms) backwards;
+    transition:
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0) * 50ms),
+      color 0.45s ease calc(var(--d, 0) * 50ms);
+  }
+  [data-active] > & {
+    color: color-mix(in srgb, var(--color-frost) 45%, transparent);
+    transform: translateX(calc(-0.9em * max(0, 1 - var(--d, 0) / 3)));
+  }
+  [data-active] > &[data-current] {
+    color: white;
+  }
+}
+
 /* Small justified copy blocks, as in the design. Set --para-gap to change the space between paragraphs. */
 @utility copy {
   & p {
