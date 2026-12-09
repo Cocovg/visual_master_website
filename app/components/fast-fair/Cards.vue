@@ -46,7 +46,7 @@ const bottom = reveals[2]!
     <article
       v-for="(c, i) in cards"
       :key="c.title.join(' ')"
-      class="relative rounded-2xl bg-grape p-6 text-frost desk:absolute desk:rounded-[calc(var(--spacing)*16)] desk:p-0"
+      class="relative rounded-2xl bg-grape p-6 text-frost shadow-[0_16px_36px_rgb(8_0_12/0.55),0_4px_10px_rgb(8_0_12/0.35)] desk:absolute desk:rounded-[calc(var(--spacing)*16)] desk:p-0 desk:shadow-[0_calc(var(--spacing)*22)_calc(var(--spacing)*50)_rgb(8_0_12/0.55),0_calc(var(--spacing)*5)_calc(var(--spacing)*12)_rgb(8_0_12/0.35)]"
       :ref="(el) => { reveals[i]!.target.value = el as HTMLElement }"
       :class="[c.place, reveals[i]!.reveal(c.from)]"
     >

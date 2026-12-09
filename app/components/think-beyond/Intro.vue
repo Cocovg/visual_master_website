@@ -1,0 +1,92 @@
+<script setup lang="ts">
+// Page title, two text columns, three phone screens side by side and two more text columns.
+// Coordinates are pixels of the 1100 x 1470 design.
+const title = useReveal({ threshold: 0.3, repeat: true })
+const phones = useReveal({ threshold: 0.3, repeat: true })
+const columns = useReveal({ threshold: 0.3, repeat: true })
+
+// Filler content for the phone screens: a photo with a few app controls on top.
+// `ui` picks the controls: AR viewer (close), branded viewer (camera + "More info"), recorder.
+const screens = [
+  { src: '/images/fill-greenscreen.webp', alt: 'Phone screen: AR preview of a green-screen performer', width: 311, height: 311, place: 'desk:left-143', ui: 'viewer', delay: 'delay-0' },
+  { src: '/images/sss-guitar.webp', alt: 'Phone screen: a guitarist placed in a room, with a More info button', width: 532, height: 676, place: 'desk:left-418', ui: 'brand', delay: 'delay-150' },
+  { src: '/images/rubber-greenscreen.webp', alt: 'Phone screen: recording a scene with performers in a room', width: 420, height: 642, place: 'desk:left-693', ui: 'record', delay: 'delay-300' },
+]
+</script>
+
+<template>
+  <DesignStage
+    id="introduction"
+    :height="1470"
+    class="bg-[radial-gradient(60%_18%_at_50%_0%,rgb(110_10_45/0.35),transparent),linear-gradient(180deg,#030005_0%,#0d0213_14%,#1a0322_30%,#1f0325_45%)]"
+  >
+    <div :ref="title.target" class="pointer-events-none absolute inset-x-0 top-0 h-[34%]" aria-hidden="true" />
+    <h1
+      class="font-display text-[clamp(2.75rem,13vw,5rem)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-48 desk:left-136 desk:fs-106 desk:whitespace-nowrap"
+      :class="title.reveal('translate-y-[30%]')"
+    >
+      Think beyond
+    </h1>
+
+    <div
+      v-for="i in [0, 1]"
+      :key="`top-${i}`"
+      class="copy font-display text-sm leading-[1.4] text-[#b4a9c4] desk:absolute desk:top-212 desk:w-391 desk:fs-[10.3] desk:leading-[1.26] desk:[--para-gap:calc(var(--spacing)*12)]"
+      :class="[i ? 'desk:left-571' : 'desk:left-138', title.reveal('translate-y-[12%]', i ? 'delay-300' : 'delay-150')]"
+    >
+      <p>{{ loremIntroA }}</p>
+      <p>{{ loremIntroB }}</p>
+    </div>
+
+    <!-- three phone screens side by side (filler content) -->
+    <div :ref="phones.target" class="pointer-events-none absolute inset-x-0 top-[34%] h-[36%]" aria-hidden="true" />
+    <div class="flex w-full justify-center gap-[3%] desk:contents">
+      <figure
+        v-for="s in screens"
+        :key="s.src"
+        class="relative m-0 aspect-[258/484] w-[31%] overflow-hidden bg-[#0b0410] shadow-[0_18px_40px_rgb(0_0_0/0.5)] desk:absolute desk:top-532 desk:w-258"
+        :class="[s.place, phones.reveal('translate-y-[18%]', s.delay)]"
+      >
+        <!-- the screen, inside the dark phone edges -->
+        <div class="absolute inset-y-0 inset-x-[5%] overflow-hidden">
+          <img class="size-full object-cover" :src="s.src" :alt="s.alt" :width="s.width" :height="s.height" loading="lazy">
+
+          <!-- AR viewer: hand icon and close button -->
+          <template v-if="s.ui === 'viewer'">
+            <svg class="absolute top-[3%] left-[6%] w-[11%] text-white/85" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5v-2a1.5 1.5 0 0 1 3 0V11m0-2a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0v4c0 3.5-2.5 6-6 6h-1.5c-2 0-3.5-1-4.6-2.6L4.2 15a1.5 1.5 0 0 1 2.4-1.8L8 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span class="absolute top-[3.5%] right-[6%] grid aspect-square w-[8%] place-items-center rounded-full bg-white/90 text-[0.5rem] leading-none font-bold text-black desk:fs-[11]" aria-hidden="true">✕</span>
+          </template>
+
+          <!-- branded viewer: logo, camera and "More info" -->
+          <template v-else-if="s.ui === 'brand'">
+            <img class="absolute top-[3%] left-[5%] w-[14%] brightness-0 invert" src="/images/4dr-logo.svg" alt="" aria-hidden="true">
+            <div class="absolute inset-x-[7%] bottom-[5%] flex items-center gap-[6%]" aria-hidden="true">
+              <span class="grid aspect-square w-[18%] flex-none place-items-center rounded-full bg-[#6fd6d6]">
+                <svg class="w-1/2 text-white" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+              </span>
+              <span class="flex h-[2.2em] flex-1 items-center justify-center rounded-full bg-[#4a06b8] font-display text-[0.5rem] font-bold tracking-[0.04em] text-white uppercase desk:fs-[9.5]">More info</span>
+            </div>
+          </template>
+
+          <!-- recorder: toolbar, close button and record button -->
+          <template v-else>
+            <span class="absolute top-[3%] left-1/2 h-[6%] w-[26%] -translate-x-1/2 rounded-md bg-black/35" aria-hidden="true" />
+            <span class="absolute top-[3%] right-[6%] text-[0.75rem] leading-none text-white desk:fs-[16]" aria-hidden="true">✕</span>
+            <span class="absolute bottom-[5%] left-1/2 aspect-square w-[15%] -translate-x-1/2 rounded-full border-[3px] border-white bg-[#e11414]" aria-hidden="true" />
+          </template>
+        </div>
+      </figure>
+    </div>
+
+    <div :ref="columns.target" class="pointer-events-none absolute inset-x-0 bottom-0 h-[24%]" aria-hidden="true" />
+    <div
+      v-for="i in [0, 1]"
+      :key="`bottom-${i}`"
+      class="copy font-display text-sm leading-[1.4] text-[#b4a9c4] desk:absolute desk:top-1133 desk:w-391 desk:fs-[10.3] desk:leading-[1.26] desk:[--para-gap:calc(var(--spacing)*12)]"
+      :class="[i ? 'desk:left-571' : 'desk:left-138', columns.reveal('translate-y-[12%]', i ? 'delay-300' : 'delay-150')]"
+    >
+      <p>{{ loremIntroA }}</p>
+      <p>{{ loremIntroB }}</p>
+    </div>
+  </DesignStage>
+</template>
