@@ -16,7 +16,7 @@ const ribbon = [
   <DesignStage id="think-beyond" :height="953" class="bg-night">
     <RibbonPath :paths="ribbon" :height="953" />
 
-    <h2 v-dither class="font-display text-[clamp(2.25rem,11vw,3.5rem)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-143 desk:left-143 desk:fs-78 desk:whitespace-nowrap">
+    <h2 class="font-display text-[clamp(2.25rem,11vw,3.5rem)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-143 desk:left-143 desk:fs-78 desk:whitespace-nowrap">
       Think beyond
     </h2>
 
