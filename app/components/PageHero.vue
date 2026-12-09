@@ -8,8 +8,8 @@ const nav = [
   { label: 'Fast & Fair', href: '/fast-fair' },
   { label: 'Without Limits', href: '/without-limits' },
   { label: 'Think Beyond', href: '/think-beyond' },
-  { label: 'Process', href: '#process' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Process', href: '/process' },
+  { label: 'Contact', href: '/contact' },
 ]
 // the menu item being pointed at (or focused), for the glide wave (see glide-item in main.css)
 const current = ref<number | null>(null)

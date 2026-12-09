@@ -23,7 +23,7 @@ const ribbon = [
     </h2>
 
     <ArrowLink
-      to="#contact"
+      to="/contact"
       class="gap-4 self-start text-lg leading-none tracking-[0.03em] text-frost desk:absolute desk:top-218 desk:left-136 desk:w-466 desk:flex-col desk:items-end desk:gap-18 desk:fs-41 desk:[&>span]:self-start [&_svg]:h-[1.3em] [&_svg]:w-[1.6em]"
       label="Start your proces"
       :slide="160"
