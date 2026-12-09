@@ -44,5 +44,7 @@ export function useReveal({ threshold = 0.25, repeat = false, resetBelow = 0 } =
     return armed.value ? `${from} opacity-0` : ''
   }
 
-  return { target, reveal }
+  // shown: the section is on screen; armed: the reveal is active (false before hydration and
+  // with reduced motion), for effects that don't fit `reveal()`
+  return { target, reveal, shown, armed }
 }

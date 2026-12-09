@@ -3,28 +3,37 @@
 const ribbon = [
   'M 160 655 L 700 655 C 790 655, 840 560, 885 548 C 930 538, 905 605, 835 662 C 765 718, 772 745, 845 712 C 945 668, 1040 580, 1110 505 L 1500 160',
 ]
+
+// "The Edit" reveal: when the section scrolls into view the photo first opens as a small
+// window right beside the title, holds for a beat, then expands to fill the whole section while
+// it settles from a slight zoom. It closes again once the section has left the screen.
+const { target: section, shown, armed } = useReveal({ threshold: 0.35, repeat: true })
 </script>
 
 <!-- Coordinates are pixels of the 1100 x 784 design. -->
 <template>
-  <DesignStage id="fast-fair" :height="784" class="bg-night text-white">
-    <img
-      class="absolute inset-0 -z-20 size-full object-cover opacity-45 desk:inset-auto desk:top-0 desk:left-3 desk:h-auto desk:w-1232 desk:opacity-90"
-      src="/images/pyro-hologram.webp"
-      alt=""
-      width="1440"
-      height="994"
-      loading="lazy"
-    >
-
-    <!-- purple wash over the photo, darkest at the edges; the top and bottom fade fully into the
-         same purple the sections above and below end in, so there is no visible seam -->
+  <DesignStage id="fast-fair" ref="section" :height="784" class="bg-night text-white">
     <div
-      class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(31_3_37/0.7)_0%,rgb(31_3_37/0.1)_30%,rgb(31_3_37/0.15)_70%,rgb(31_3_37/0.6)_100%),linear-gradient(180deg,rgb(31_3_37)_0%,rgb(31_3_37/0.5)_8%,transparent_22%,transparent_80%,rgb(31_3_37/0.6)_92%,rgb(31_3_37)_100%)]"
+      class="ff-photo absolute inset-0 -z-10 overflow-hidden"
+      :class="{ 'ff-armed': armed, 'ff-open': shown }"
       aria-hidden="true"
-    />
+    >
+      <img
+        class="ff-photo-img absolute inset-0 size-full object-cover opacity-45 desk:inset-auto desk:top-0 desk:left-3 desk:h-auto desk:w-1232 desk:opacity-90"
+        src="/images/pyro-hologram.webp"
+        alt=""
+        width="1440"
+        height="994"
+        loading="lazy"
+      >
+      <!-- purple wash over the photo, darkest at the edges; the top and bottom fade fully into the
+           same purple the sections above and below end in, so there is no visible seam -->
+      <div
+        class="absolute inset-0 bg-[linear-gradient(90deg,rgb(31_3_37/0.7)_0%,rgb(31_3_37/0.1)_30%,rgb(31_3_37/0.15)_70%,rgb(31_3_37/0.6)_100%),linear-gradient(180deg,rgb(31_3_37)_0%,rgb(31_3_37/0.5)_8%,transparent_22%,transparent_80%,rgb(31_3_37/0.6)_92%,rgb(31_3_37)_100%)]"
+      />
+    </div>
 
-    <div class="hidden desk:absolute desk:top-128 desk:left-47 desk:block desk:h-569 desk:w-1000 desk:border-[max(1px,calc(var(--spacing)*1.5))] desk:border-[rgb(225_220_240/0.7)]" aria-hidden="true" />
+    <div class="ff-frame hidden desk:absolute desk:top-128 desk:left-47 desk:block desk:h-569 desk:w-1000 desk:border-[max(1px,calc(var(--spacing)*1.5))] desk:border-[rgb(225_220_240/0.7)]" aria-hidden="true" />
 
     <RibbonPath :paths="ribbon" :height="784" />
 
@@ -50,3 +59,37 @@ const ribbon = [
     />
   </DesignStage>
 </template>
+
+<style scoped>
+/* closed: nothing of the photo shows; open: window → hold → full bleed */
+.ff-armed {
+  clip-path: inset(35.7% 43.6% 64.3% 56.4%);
+}
+.ff-armed .ff-photo-img {
+  scale: 1.25;
+}
+.ff-armed.ff-open {
+  animation: ff-open 1.4s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.ff-armed.ff-open .ff-photo-img {
+  animation: ff-settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ff-open {
+  0%   { clip-path: inset(35.7% 43.6% 64.3% 56.4%); }
+  30%  { clip-path: inset(15.3% 25.5% 43.9% 38.2%); }
+  50%  { clip-path: inset(15.3% 25.5% 43.9% 38.2%); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes ff-settle {
+  0%   { scale: 1.25; }
+  100% { scale: 1; }
+}
+/* the white frame draws in once the photo has filled the section */
+.ff-armed ~ .ff-frame {
+  opacity: 0;
+}
+.ff-armed.ff-open ~ .ff-frame {
+  opacity: 1;
+  transition: opacity 0.6s ease 1.1s;
+}
+</style>
