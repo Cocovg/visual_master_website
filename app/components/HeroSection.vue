@@ -20,11 +20,11 @@ const current = ref<number | null>(null)
     <div class="hero-sky absolute inset-0 -z-10" aria-hidden="true" />
 
     <img
-      class="order-5 w-full motion-safe:animate-slide-up drop-shadow-[0_20px_30px_rgb(43_13_62/0.3)] desk:absolute desk:-top-1 desk:left-461 desk:w-634"
+      class="order-5 w-full motion-safe:animate-slide-up drop-shadow-[0_20px_30px_rgb(43_13_62/0.3)] desk:absolute desk:top-95 desk:left-488 desk:w-611"
       src="/images/anneke-hero.webp"
       alt="Anneke sitting on the floor"
-      width="840"
-      height="1014"
+      width="697"
+      height="672"
       fetchpriority="high"
     >
 

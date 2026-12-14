@@ -91,10 +91,6 @@ const field = 'block w-full rounded-full border border-white/10 bg-white/[0.06] 
           Thanks! Your e-mail app should open with your message, ready to send.
         </p>
       </div>
-      <p class="font-body text-xs leading-snug font-light text-[#b4a9c4] desk:mt-26 desk:fs-[11.5]">
-        Or call <a :href="PHONE_HREF" class="text-frost no-underline hover:underline">{{ PHONE }}</a>
-        or e-mail <a :href="`mailto:${EMAIL}`" class="text-frost hover:text-white">{{ EMAIL }}</a>
-      </p>
     </form>
 
     <!-- map, address and contact details -->

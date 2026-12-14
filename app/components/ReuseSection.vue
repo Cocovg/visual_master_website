@@ -70,12 +70,12 @@ onMounted(() => {
     />
 
     <img
-      class="w-4/5 self-center desk:absolute desk:top-306 desk:left-712 desk:w-333"
+      class="w-4/5 self-center desk:absolute desk:top-341 desk:left-749 desk:w-273"
       :class="reveal('translate-x-[125%]', 'delay-200')"
-      src="/images/anneke-fur.webp"
-      alt="Woman in a fur stole, seen from above"
-      width="438"
-      height="616"
+      src="/images/reuse-fur.webp"
+      alt="Woman in a long skirt swinging a white fur stole, seen from above"
+      width="523"
+      height="704"
       loading="lazy"
     >
   </DesignStage>
