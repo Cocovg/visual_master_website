@@ -4,7 +4,7 @@ useHead({ title: 'Process – Visual Master' })
 
 <template>
   <div>
-    <PageHero src="/images/ff-hero.webp" alt="Performer on a green-screen stage next to a list of recorded takes" />
+    <PageHero src="/images/pr-hero.webp" alt="Performer in a pink-winged costume on a green-screen stage, seen through a ring light" position="center 70%" :dim="0.35" />
     <ProcessIntro />
     <ProcessSteps />
   </div>

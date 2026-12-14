@@ -1,7 +1,12 @@
 <script setup lang="ts">
 // Header photo of a sub page (Fast & Fair, Without Limits) with the site menu on top.
 // Coordinates are pixels of the 1100 x 435 design.
-defineProps<{ src: string, alt: string }>()
+// `position`: which part of the photo stays in view (CSS object-position), default the centre.
+// `dim`: how dark a layer over the photo, 0 (none, default) to 1 (black).
+withDefaults(defineProps<{ src: string, alt: string, position?: string, dim?: number }>(), {
+  position: 'center',
+  dim: 0,
+})
 
 const nav = [
   { label: 'Introduction', href: '/' },
@@ -22,10 +27,12 @@ const current = ref<number | null>(null)
       class="absolute inset-0 -z-10 size-full object-cover motion-safe:animate-zoom-in"
       :src="src"
       :alt="alt"
+      :style="{ objectPosition: position }"
       width="1440"
       height="568"
       fetchpriority="high"
     >
+    <div v-if="dim" class="absolute inset-0 -z-10 bg-black" :style="{ opacity: dim }" aria-hidden="true" />
     <!-- keeps the menu readable over bright photos -->
     <div class="absolute inset-0 -z-10 bg-[linear-gradient(270deg,rgb(0_0_0/0.35)_0%,transparent_35%)]" aria-hidden="true" />
 
