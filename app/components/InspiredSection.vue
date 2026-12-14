@@ -3,7 +3,7 @@
 // `from` is where each one starts before it moves in: the dancer from the left,
 // the basketball player from below, the guitarist from the right. `delay` staggers them.
 const people = [
-  { src: '/images/sila-dancer.webp', alt: 'Dancer in platform shoes', width: 503, height: 670, place: 'desk:left-147 desk:top-221 desk:w-347', from: '-translate-x-[70%] translate-y-[15%] -rotate-12', delay: 'delay-0' },
+  { src: '/images/inspired-dancer.webp', alt: 'Dancer in a black crop top and baggy trousers, arms spread', width: 403, height: 519, place: 'desk:left-172 desk:top-262 desk:w-300', from: '-translate-x-[70%] translate-y-[15%] -rotate-12', delay: 'delay-0' },
   { src: '/images/vodafone-basketball.webp', alt: 'Basketball player dribbling', width: 411, height: 487, place: 'desk:left-396 desk:top-307 desk:w-284', from: 'translate-y-[60%]', delay: 'delay-150' },
   { src: '/images/steve-guitar.webp', alt: 'Guitarist with a white electric guitar', width: 493, height: 960, place: 'desk:left-649 desk:top-217 desk:w-338', from: 'translate-x-[70%] translate-y-[15%] rotate-12', delay: 'delay-300' },
 ]

@@ -35,9 +35,10 @@ const divider = 'block h-px w-full bg-white/30 desk:absolute desk:top-200 desk:h
 
     <span :class="divider" class="desk:left-405" aria-hidden="true" />
 
-    <div class="desk:absolute desk:top-222 desk:left-449">
+    <!-- centred between the two dividers -->
+    <div class="desk:absolute desk:top-222 desk:left-405 desk:flex desk:w-280 desk:flex-col desk:items-center desk:text-center">
       <h3 :class="heading">Social media</h3>
-      <ul class="mt-3 flex gap-3 desk:mt-16 desk:gap-12">
+      <ul class="mt-3 flex gap-3 desk:mt-16 desk:justify-center desk:gap-12">
         <li v-for="s in socials" :key="s.label">
           <a href="#" :aria-label="s.label" class="hover:text-ribbon">
             <svg class="size-4 desk:size-[max(16px,calc(var(--spacing)*20))]" viewBox="0 0 24 24" aria-hidden="true">

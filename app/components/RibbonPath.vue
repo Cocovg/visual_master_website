@@ -7,10 +7,15 @@
 // its top reaches a point 65% of the way down the screen and is complete when its bottom
 // does, so the drawing keeps up with where you are without racing ahead on loops.
 // Every path uses pathLength="1", so the dash offset is just 1 - progress.
-const props = defineProps<{
+// `color`: a Tailwind stroke class, for a ribbon in another colour than the light blue.
+const props = withDefaults(defineProps<{
   paths: string[]
   height: number
-}>()
+  color?: string
+}>(), { color: 'stroke-ribbon' })
+
+// How far each line is drawn (0 to 1), every time it changes.
+const emit = defineEmits<{ progress: [number[]] }>()
 
 // Every ribbon has the same thickness: 46 design px, the height of the "More results" button.
 const RIBBON_WIDTH = 46
@@ -40,7 +45,29 @@ function update() {
   // the scroll point in design px of this section
   const tip = ((window.innerHeight * TIP - rect.top) / rect.height) * props.height
   progress.value = spans.map(([top, bottom]) => Math.min(1, Math.max(0, (tip - top) / Math.max(1, bottom - top))))
+  emit('progress', progress.value)
 }
+
+// How far along line `i` (0 to 1) the drawing is when it reaches the point x, y
+// (design px): the nearest point on the line, found by sampling it.
+function fractionAt(i: number, x: number, y: number) {
+  const el = pathEls.value[i]
+  if (!el) return 0
+  const length = el.getTotalLength()
+  let best = 0
+  let bestDist = Infinity
+  for (let n = 0; n <= 400; n++) {
+    const p = el.getPointAtLength((length * n) / 400)
+    const d = (p.x - x) ** 2 + (p.y - y) ** 2
+    if (d < bestDist) {
+      bestDist = d
+      best = n / 400
+    }
+  }
+  return best
+}
+
+defineExpose({ fractionAt })
 
 function onScroll() {
   if (!frame) frame = requestAnimationFrame(update)
@@ -75,7 +102,8 @@ onBeforeUnmount(() => {
       :key="d"
       :d="d"
       fill="none"
-      class="stroke-ribbon transition-[stroke-dashoffset] duration-300 ease-out"
+      class="transition-[stroke-dashoffset] duration-300 ease-out"
+      :class="props.color"
       :stroke-width="RIBBON_WIDTH"
       stroke-linecap="round"
       stroke-linejoin="round"

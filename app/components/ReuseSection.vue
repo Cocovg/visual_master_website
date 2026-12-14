@@ -11,6 +11,23 @@ const ribbon = [
 // Both photos slide in from outside the frame: the guitarist from the left, the woman from the right.
 // It plays again every time you come back to this section.
 const { target: section, reveal } = useReveal({ repeat: true })
+
+// The "Get informed" arrow sits on the second line. It stays dark purple until that line has
+// drawn itself up to the arrow, then turns light blue.
+const ribbonEl = ref<{ fractionAt: (i: number, x: number, y: number) => number } | null>(null)
+// where the arrow starts on the line, in design px
+const ARROW_AT = { x: 470, y: 806 }
+let arrowFraction = 0
+let drawn = 1
+const arrowLit = ref(true)
+function onRibbon(progress: number[]) {
+  drawn = progress[1] ?? 1
+  arrowLit.value = drawn >= arrowFraction
+}
+onMounted(() => {
+  arrowFraction = ribbonEl.value?.fractionAt(1, ARROW_AT.x, ARROW_AT.y) ?? 0
+  arrowLit.value = drawn >= arrowFraction
+})
 </script>
 
 <!-- Coordinates are pixels of the 1100 x 1183 design. -->
@@ -21,7 +38,8 @@ const { target: section, reveal } = useReveal({ repeat: true })
     :height="1183"
     class="bg-[linear-gradient(180deg,#22062e_0,#7a5a82_3rem,#d8c5d8_7rem,#ddc8da_100%)] desk:bg-[linear-gradient(180deg,#1f0325_0%,#3a1c45_8%,#7e6a87_20%,#b9a4bb_28%,#d5c2d2_36%,#d5c2d2_100%)] [&>.stage]:pt-32 desk:[&>.stage]:pt-0"
   >
-    <RibbonPath :paths="ribbon" :height="1183" />
+    <!-- the ribbon is the same dark purple as the title here -->
+    <RibbonPath ref="ribbonEl" :paths="ribbon" :height="1183" color="stroke-ink" @progress="onRibbon" />
 
     <h2 class="font-display text-[clamp(2.25rem,10vw,3.5rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-143 desk:fs-66">
       Re-use<br>without limits
@@ -42,11 +60,12 @@ const { target: section, reveal } = useReveal({ repeat: true })
       <p>{{ loremMidPlus }}</p>
     </div>
 
-    <!-- label on top, arrow underneath sitting on the ribbon -->
+    <!-- label on top, arrow underneath sitting on the ribbon (turns light blue once the dark ribbon has drawn in under it) -->
     <ArrowLink
-      class="gap-4 self-start text-lg whitespace-nowrap text-ink desk:absolute desk:top-736 desk:left-475 desk:w-202 desk:flex-col desk:items-end desk:gap-9 desk:fs-26 desk:[&>span]:self-start [&_svg]:h-[1.6em] [&_svg]:w-[1.9em]"
+      class="gap-4 self-start text-lg whitespace-nowrap text-ink desk:absolute desk:top-736 desk:left-475 desk:w-202 desk:flex-col desk:items-end desk:gap-9 desk:fs-26 desk:[&>span]:self-start [&_svg]:transition-colors [&_svg]:duration-300 [&_svg]:h-[1.6em] [&_svg]:w-[1.9em]"
       to="/without-limits"
       label="Get informed"
+      :class="{ 'desk:[&_svg]:text-ribbon': arrowLit }"
       :slide="160"
     />
 

@@ -7,7 +7,7 @@ const steps = [
     title: 'Simple & fast',
     titlePlace: 'desk:left-138',
     copyPlace: 'desk:left-137 desk:w-331',
-    img: { src: '/images/pr-charlotte.webp', alt: 'Performer in a feathered corset and satin skirt, swinging a white feather boa', width: 780, height: 925, place: 'desk:left-573 desk:w-465', from: 'translate-x-[20%]' },
+    img: { src: '/images/pr-gown.webp', alt: 'Red-haired woman in a patterned off-the-shoulder gown, sitting on the floor', width: 747, height: 843, place: 'desk:left-590 desk:w-421', from: 'translate-x-[20%]' },
     gap: 0,
   },
   {

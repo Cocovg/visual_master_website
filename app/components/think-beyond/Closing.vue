@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Closing call to action: outlined "Get creative", the link to start, and the two guitarists
-// with the ribbon weaving behind them. Coordinates are pixels of the 1100 x 970 design.
+// Closing call to action: outlined "Get creative", the link to start, and the dancer
+// with the ribbon weaving behind her. Coordinates are pixels of the 1100 x 970 design.
 const cta = useReveal({ threshold: 0.3, repeat: true })
 const players = useReveal({ threshold: 0.25, repeat: true })
 
@@ -31,12 +31,12 @@ const ribbon = [
 
     <div :ref="players.target" class="pointer-events-none absolute inset-x-0 bottom-0 h-[60%]" aria-hidden="true" />
     <img
-      class="w-4/5 self-start desk:absolute desk:top-323 desk:left-92 desk:w-547"
+      class="w-full self-start desk:absolute desk:top-340 desk:left-60 desk:w-820"
       :class="players.reveal('-translate-x-[20%]')"
-      src="/images/tb-guitarists.webp"
-      alt="Two shots of a guitarist in a flame-patterned shirt playing a white electric guitar"
-      width="717"
-      height="840"
+      src="/images/tb-dancer.webp"
+      alt="Dancer with red hair in a dark suit, leaning back with arms raised and one leg kicked high"
+      width="1100"
+      height="680"
       loading="lazy"
     >
   </DesignStage>
