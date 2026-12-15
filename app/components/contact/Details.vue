@@ -114,9 +114,6 @@ const field = 'block w-full rounded-full border border-white/10 bg-white/[0.06] 
             5617 BC Eindhoven<br>
             The Netherlands
           </address>
-          <p class="mt-2 text-justify text-xs leading-snug font-normal text-[#b4a9c4] hyphens-auto desk:mt-10 desk:fs-[10.5]">
-            Entrance directly to the right after entering the Videolab main entrance.
-          </p>
         </div>
         <div>
           <h3 class="mb-2 font-medium text-[#b4a9c4] desk:mb-8">Contact information</h3>
@@ -125,6 +122,10 @@ const field = 'block w-full rounded-full border border-white/10 bg-white/[0.06] 
             <a :href="`mailto:${EMAIL}`" class="text-frost underline hover:text-white">{{ EMAIL }}</a>
           </p>
         </div>
+        <!-- spans both columns, so it is as wide as the details above it -->
+        <p class="col-span-2 -mt-4 text-justify text-xs leading-snug font-normal text-[#b4a9c4] hyphens-auto desk:mt-10 desk:fs-[10.5]">
+          Entrance directly to the right after entering the Videolab main entrance.
+        </p>
       </div>
     </div>
 
