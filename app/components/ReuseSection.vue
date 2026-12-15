@@ -46,7 +46,7 @@ onMounted(() => {
     </h2>
 
     <img
-      class="w-4/5 self-center desk:absolute desk:top-448 desk:left-33 desk:w-407"
+      class="w-2/3 self-start desk:absolute desk:top-448 desk:left-33 desk:w-407"
       :class="reveal('-translate-x-[120%]')"
       src="/images/sss-guitar.webp"
       alt="Man playing an acoustic guitar, seen from above"
@@ -70,7 +70,7 @@ onMounted(() => {
     />
 
     <img
-      class="w-4/5 self-center desk:absolute desk:top-341 desk:left-749 desk:w-273"
+      class="w-3/5 self-end desk:absolute desk:top-341 desk:left-749 desk:w-273"
       :class="reveal('translate-x-[125%]', 'delay-200')"
       src="/images/reuse-fur.webp"
       alt="Woman in a long skirt swinging a white fur stole, seen from above"

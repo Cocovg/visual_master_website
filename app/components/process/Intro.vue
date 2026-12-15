@@ -42,9 +42,9 @@ const ribbon = [
     >
 
     <div :ref="middle.target" class="pointer-events-none absolute inset-x-0 top-[44%] h-[34%]" aria-hidden="true" />
-    <div class="relative flex w-full desk:contents">
+    <div class="relative hidden w-full desk:contents">
       <img
-        class="w-1/2 desk:absolute desk:top-653 desk:left-137 desk:w-241"
+        class="hidden w-1/2 desk:absolute desk:block desk:top-653 desk:left-137 desk:w-241"
         :class="middle.reveal('-translate-x-[20%]')"
         src="/images/pr-scan.webp"
         alt="Hand on a mouse while a dress is modelled in 3D on screen"
@@ -53,7 +53,7 @@ const ribbon = [
         loading="lazy"
       >
       <img
-        class="mt-[20%] -ml-[10%] w-1/2 desk:absolute desk:top-794 desk:left-326 desk:m-0 desk:w-244"
+        class="hidden mt-[20%] -ml-[10%] w-1/2 desk:absolute desk:block desk:top-794 desk:left-326 desk:m-0 desk:w-244"
         :class="middle.reveal('translate-y-[20%]', 'delay-150')"
         src="/images/pr-dress.webp"
         alt="A stylist adjusting a pink ruffled dress on a mannequin in a green-screen studio"

@@ -1,5 +1,6 @@
 <template>
   <div>
+    <MobileMenu />
     <main>
       <slot />
     </main>

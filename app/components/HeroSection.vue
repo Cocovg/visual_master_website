@@ -14,7 +14,7 @@ const current = ref<number | null>(null)
 <template>
   <DesignStage
     :height="661"
-    class="bg-[#7d7598]"
+    class="bg-[#7d7598] [&>.stage]:pt-28 [&>.stage]:pb-0 desk:[&>.stage]:p-0"
   >
     <!-- drifting, colour-shifting background (see hero-sky in main.css) -->
     <div class="hero-sky absolute inset-0 -z-10" aria-hidden="true" />
@@ -29,7 +29,7 @@ const current = ref<number | null>(null)
     >
 
     <nav
-      class="-order-1 flex flex-wrap justify-end gap-x-4 gap-y-1.5 desk:absolute desk:top-43 desk:right-50 desk:flex-col desk:items-end desk:gap-7"
+      class="hidden desk:absolute desk:top-43 desk:right-50 desk:flex desk:flex-col desk:items-end desk:gap-7"
       aria-label="Main"
       :data-active="current === null ? undefined : ''"
       @pointerleave="current = null"
@@ -55,11 +55,11 @@ const current = ref<number | null>(null)
       <span class="tracking-[0.106em]">Visual</span><br>Master
     </h1>
 
-    <div class="copy text-[11px] leading-[1.45] text-[#cbc8d6] desk:absolute desk:top-280 desk:left-140 desk:w-385 desk:fs-[10.5] desk:leading-[1.24]">
+    <div class="copy text-[15px] leading-[1.6] text-[#e4e1ee] desk:absolute desk:top-280 desk:left-140 desk:w-385 desk:fs-[10.5] desk:leading-[1.24] desk:text-[#cbc8d6]">
       <p>{{ loremLarge }}</p>
     </div>
 
-    <img class="w-36 desk:absolute desk:top-549 desk:left-140 desk:w-195" src="/images/4dr-logo.svg" alt="4DR studios" width="538" height="186">
+    <img class="hidden desk:absolute desk:block desk:top-549 desk:left-140 desk:w-195" src="/images/4dr-logo.svg" alt="4DR studios" width="538" height="186">
 
     <a href="#get-inspired" class="hidden animate-bounce text-frost desk:absolute desk:top-605 desk:left-528 desk:block desk:w-44" aria-label="Scroll down">
       <svg class="h-auto w-full" viewBox="0 0 40 20" aria-hidden="true">

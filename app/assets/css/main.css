@@ -137,6 +137,33 @@
   & p:last-child {
     margin-bottom: 0;
   }
+  /* on phones: a comfortable reading size, still justified; hyphenation keeps narrow lines
+     from opening up big gaps between words */
+  @media (width < 56.25rem) {
+    /* keep lines a comfortable length on tablets */
+    max-width: 36rem;
+    & p {
+      font-size: 15px;
+      line-height: 1.65;
+      text-align: justify;
+      hyphens: auto;
+      margin-bottom: 1em;
+    }
+  }
+}
+
+/* Phones: blocks fade up a little as they scroll into view (see plugins/appear.client.ts).
+   In the base layer, so an element's own transition utilities still win. */
+@layer base {
+@media (width < 56.25rem) and (prefers-reduced-motion: no-preference) {
+  [data-appear] {
+    transition: opacity 0.8s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-appear]:not([data-shown]) {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
 }
 
 @layer base {

@@ -37,7 +37,7 @@ const current = ref<number | null>(null)
     <div class="absolute inset-0 -z-10 bg-[linear-gradient(270deg,rgb(0_0_0/0.35)_0%,transparent_35%)]" aria-hidden="true" />
 
     <nav
-      class="flex flex-wrap justify-end gap-x-4 gap-y-1.5 desk:absolute desk:top-44 desk:right-51 desk:flex-col desk:items-end desk:gap-8"
+      class="hidden desk:absolute desk:flex desk:top-44 desk:right-51 desk:flex-col desk:items-end desk:gap-8"
       aria-label="Main"
       :data-active="current === null ? undefined : ''"
       @pointerleave="current = null"

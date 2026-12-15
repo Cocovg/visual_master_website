@@ -15,16 +15,16 @@ const socials = [
   { label: 'LinkedIn', path: 'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.5 6.5V18H9V9.5Zm1.2-4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM11 9.5V18h2.5v-4.3c0-1.2.4-2.2 1.7-2.2s1.3 1.1 1.3 2.3V18H19v-4.8c0-2.6-1-4-3.2-4a2.8 2.8 0 0 0-2.5 1.3V9.5Z' },
 ]
 
-const heading = 'font-body text-[11px] leading-[1.2] font-semibold uppercase desk:fs-16'
-const divider = 'block h-px w-full bg-white/30 desk:absolute desk:top-200 desk:h-172 desk:w-[max(1px,calc(var(--spacing)*2))]'
+const heading = 'font-body text-[13px] leading-[1.2] font-semibold uppercase desk:fs-16'
+const divider = 'block h-px w-2/3 self-center bg-white/30 desk:self-auto desk:absolute desk:top-200 desk:h-172 desk:w-[max(1px,calc(var(--spacing)*2))]'
 </script>
 
 <!-- Coordinates are pixels of the 1100 x 600 design. -->
 <template>
-  <DesignStage id="contact" as="footer" :height="600" class="bg-grape text-[#fdf3ff]">
+  <DesignStage id="contact" as="footer" :height="600" class="bg-grape text-[#fdf3ff] [&>.stage]:items-center [&>.stage]:pb-28 [&>.stage]:text-center desk:[&>.stage]:pb-0 desk:[&>.stage]:text-left">
     <img class="w-36 desk:absolute desk:top-144 desk:left-128 desk:w-158" src="/images/4dr-logo.svg" alt="4DR studios" width="538" height="186">
 
-    <address class="text-[11px] leading-[1.45] not-italic uppercase desk:absolute desk:top-252 desk:left-130 desk:w-242 desk:fs-[15.5] desk:leading-[1.22]">
+    <address class="text-sm leading-[1.6] not-italic uppercase desk:absolute desk:top-252 desk:left-130 desk:w-242 desk:fs-[15.5] desk:leading-[1.22]">
       Videolab<br>
       Torenallee 20<br>
       5617 BC Eindhoven<br>
@@ -36,12 +36,12 @@ const divider = 'block h-px w-full bg-white/30 desk:absolute desk:top-200 desk:h
     <span :class="divider" class="desk:left-405" aria-hidden="true" />
 
     <!-- centred between the two dividers -->
-    <div class="desk:absolute desk:top-222 desk:left-405 desk:flex desk:w-280 desk:flex-col desk:items-center desk:text-center">
+    <div class="flex flex-col items-center desk:absolute desk:top-222 desk:left-405 desk:w-280 desk:flex-col desk:items-center desk:text-center">
       <h3 :class="heading">Social media</h3>
-      <ul class="mt-3 flex gap-3 desk:mt-16 desk:justify-center desk:gap-12">
+      <ul class="mt-3 flex justify-center gap-2 desk:mt-16 desk:gap-12">
         <li v-for="s in socials" :key="s.label">
-          <a href="#" :aria-label="s.label" class="hover:text-ribbon">
-            <svg class="size-4 desk:size-[max(16px,calc(var(--spacing)*20))]" viewBox="0 0 24 24" aria-hidden="true">
+          <a href="#" :aria-label="s.label" class="grid size-11 place-items-center hover:text-ribbon desk:block desk:size-auto">
+            <svg class="size-5 desk:size-[max(16px,calc(var(--spacing)*20))]" viewBox="0 0 24 24" aria-hidden="true">
               <path :d="s.path" fill="currentColor" fill-rule="evenodd" />
             </svg>
           </a>
@@ -51,8 +51,8 @@ const divider = 'block h-px w-full bg-white/30 desk:absolute desk:top-200 desk:h
 
     <span :class="divider" class="desk:left-685" aria-hidden="true" />
 
-    <nav class="grid grid-flow-col grid-rows-4 justify-start gap-x-8 gap-y-3 desk:absolute desk:top-222 desk:left-727 desk:gap-x-45 desk:gap-y-15" aria-label="Footer">
-      <NuxtLink v-for="l in links" :key="l.label" :to="l.href" :class="heading" class="no-underline hover:text-ribbon">{{ l.label }}</NuxtLink>
+    <nav class="grid grid-cols-2 justify-items-center gap-x-10 gap-y-1 desk:grid-flow-col desk:grid-cols-none desk:grid-rows-4 desk:justify-start desk:justify-items-start desk:absolute desk:top-222 desk:left-727 desk:gap-x-45 desk:gap-y-15" aria-label="Footer">
+      <NuxtLink v-for="l in links" :key="l.label" :to="l.href" :class="heading" class="py-2.5 no-underline hover:text-ribbon desk:py-0">{{ l.label }}</NuxtLink>
     </nav>
   </DesignStage>
 </template>

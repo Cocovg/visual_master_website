@@ -66,7 +66,7 @@ const bottom = reveals[2]!
 
     <!-- performers: the outer box slides in, the photo inside floats gently -->
     <div
-      class="order-2 w-1/2 self-end desk:absolute desk:top-130 desk:left-668 desk:w-244"
+      class="order-2 w-2/5 self-end desk:absolute desk:top-130 desk:left-668 desk:w-244"
       :class="top.reveal('translate-y-[40%]', 'delay-300')"
     >
       <img
@@ -79,7 +79,7 @@ const bottom = reveals[2]!
       >
     </div>
     <div
-      class="order-5 w-1/2 self-center desk:absolute desk:top-1390 desk:left-622 desk:w-252"
+      class="order-5 w-2/5 self-center desk:absolute desk:top-1390 desk:left-622 desk:w-252"
       :class="bottom.reveal('translate-y-[40%]', 'delay-300')"
     >
       <img

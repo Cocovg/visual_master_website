@@ -19,6 +19,7 @@ const words = [
   { text: 'Unrestricted', place: 'desk:top-1290 desk:left-420', from: 'translate-x-[40%]' },
 ]
 
+// On phones only the first model shows, with the three words stacked under it.
 // each third of the section plays its player and word when it comes into view
 const parts = players.map(() => useReveal({ threshold: 0.3, repeat: true }))
 </script>
@@ -37,7 +38,7 @@ const parts = players.map(() => useReveal({ threshold: 0.3, repeat: true }))
     />
 
     <template v-for="(p, i) in players" :key="p.word">
-      <div class="aspect-[360/560] w-3/4 self-center desk:absolute desk:aspect-auto" :class="[p.box, parts[i]!.reveal(p.from)]">
+      <div class="aspect-[360/560] w-3/4 self-center desk:absolute desk:block desk:aspect-auto" :class="[p.box, i ? 'hidden' : '', parts[i]!.reveal(p.from)]">
         <TurntableModel
           class="size-full"
           src="/models/dylan.glb"

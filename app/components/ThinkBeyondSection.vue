@@ -4,7 +4,7 @@
 const photos = [
   { src: '/images/fill-greenscreen.webp', alt: 'Green-screen shoot with a performer in a green suit', width: 311, height: 311, place: 'w-[70%] aspect-square desk:left-460 desk:top-243 desk:w-237', float: '[--float-x:-3%] [--float-y:-3%] [--float-rot:-0.8deg]' },
   { src: '/images/fontys-bow.webp', alt: 'Model with a giant pink bow on a green-screen set', width: 166, height: 180, place: 'w-[45%] self-end aspect-[123/132] desk:left-805 desk:top-150 desk:w-123', float: '[--float-x:5%] [--float-y:-4%] [--float-rot:1.2deg] [--float-time:5s] [--float-delay:-2s]' },
-  { src: '/images/rubber-greenscreen.webp', alt: 'Stylists preparing a model in a colourful outfit', width: 420, height: 642, place: 'w-1/2 aspect-[142/217] desk:left-815 desk:top-395 desk:w-142', float: '[--float-x:4%] [--float-y:3%] [--float-rot:-1deg] [--float-time:7s] [--float-delay:-4s]' },
+  { src: '/images/rubber-greenscreen.webp', alt: 'Stylists preparing a model in a colourful outfit', width: 420, height: 642, place: 'hidden desk:block w-1/2 aspect-[142/217] desk:left-815 desk:top-395 desk:w-142', float: '[--float-x:4%] [--float-y:3%] [--float-rot:-1deg] [--float-time:7s] [--float-delay:-4s]' },
 ]
 
 // "Animated square images": when the section comes into view each photo grows out of a

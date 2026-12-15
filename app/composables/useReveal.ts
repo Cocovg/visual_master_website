@@ -4,7 +4,7 @@
 //   <DesignStage ref="target"> ... <img :class="reveal('-translate-x-[120%]', 'delay-150')">
 //
 // `from` is the Tailwind classes for the start position (it also fades in from 0).
-// Before hydration, without JavaScript, or with reduced motion, elements simply stay in place.
+// Before hydration, without JavaScript, with reduced motion, or on phones, elements simply stay in place.
 // Hiding happens instantly; only the move into place is animated.
 //
 // threshold: how much of the section must be on screen before it plays (default a quarter).
@@ -22,6 +22,9 @@ export function useReveal({ threshold = 0.25, repeat = false, resetBelow = 0 } =
     const t = target.value
     const el = t instanceof HTMLElement ? t : t?.$el
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Below the desk breakpoint the page is one stacked column: there the choreography is
+    // replaced by a simple fade-up per block (see plugins/appear.client.ts).
+    if (!window.matchMedia('(min-width: 56.25rem)').matches) return
     armed.value = true
     observer = new IntersectionObserver(([entry]) => {
       if (!entry) return

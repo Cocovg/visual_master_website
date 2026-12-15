@@ -114,7 +114,7 @@ const field = 'block w-full rounded-full border border-white/10 bg-white/[0.06] 
             5617 BC Eindhoven<br>
             The Netherlands
           </address>
-          <p class="mt-2 text-xs leading-snug font-normal text-[#b4a9c4] desk:mt-10 desk:fs-[10.5]">
+          <p class="mt-2 text-justify text-xs leading-snug font-normal text-[#b4a9c4] hyphens-auto desk:mt-10 desk:fs-[10.5]">
             Entrance directly to the right after entering the Videolab main entrance.
           </p>
         </div>
