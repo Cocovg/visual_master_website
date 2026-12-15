@@ -4,7 +4,7 @@
 const cards = [
   {
     title: ['New IP'],
-    place: 'order-1 desk:left-141 desk:top-108 desk:w-637 desk:h-332 desk:pt-16 desk:pr-10 desk:pl-19',
+    place: 'order-1 desk:left-138 desk:top-108 desk:w-637 desk:h-332 desk:pt-16 desk:pr-10 desk:pl-19',
     copy: 'desk:w-598 desk:mt-6 desk:[--para-gap:calc(var(--spacing)*13)]',
     from: '-translate-x-[40%]',
   },
@@ -16,7 +16,7 @@ const cards = [
   },
   {
     title: ['Make new', 'work possible'],
-    place: 'order-4 desk:left-141 desk:top-1014 desk:w-634 desk:h-611 desk:pt-24 desk:pl-28',
+    place: 'order-4 desk:left-138 desk:top-1014 desk:w-634 desk:h-611 desk:pt-24 desk:pl-28',
     copy: 'desk:w-528 desk:mt-29 desk:[--para-gap:calc(var(--spacing)*12)]',
     from: '-translate-x-[40%]',
   },
@@ -35,8 +35,10 @@ const ribbon = [
 // Cards slide in from the side and the performers from below, every time you scroll to them.
 // Each card watches itself, so a card only plays once a third of it is on screen.
 const reveals = cards.map(() => useReveal({ threshold: 0.33, repeat: true }))
-const top = reveals[0]!
-const bottom = reveals[2]!
+// Each performer watches itself too, so it only resets once it has left the screen completely
+// (it used to follow the card above it, and vanished while still in view).
+const top = useReveal({ threshold: 0.2, repeat: true })
+const bottom = useReveal({ threshold: 0.2, repeat: true })
 </script>
 
 <template>
@@ -64,32 +66,37 @@ const bottom = reveals[2]!
       </div>
     </article>
 
-    <!-- performers: the outer box slides in, the photo inside floats gently -->
+    <!-- performers: the outer box stays put and is what is watched, the box inside it slides
+         in, and the photo floats gently -->
     <div
+      :ref="top.target"
       class="order-2 w-2/5 self-end desk:absolute desk:top-130 desk:left-668 desk:w-244"
-      :class="top.reveal('translate-y-[40%]', 'delay-300')"
     >
-      <img
-        class="w-full motion-safe:animate-float [--float-x:2%] [--float-y:-2.5%] [--float-rot:1deg] [--float-time:7s]"
-        src="/images/ff-experiment.webp"
-        alt="Performer in a lace dress, oversized jacket and blue bucket hat"
-        width="321"
-        height="625"
-        loading="lazy"
-      >
+      <div :class="top.reveal('translate-y-[40%]', 'delay-300')">
+        <img
+          class="w-full motion-safe:animate-float [--float-x:2%] [--float-y:-2.5%] [--float-rot:1deg] [--float-time:7s]"
+          src="/images/ff-experiment.webp"
+          alt="Performer in a lace dress, oversized jacket and blue bucket hat"
+          width="321"
+          height="625"
+          loading="lazy"
+        >
+      </div>
     </div>
     <div
+      :ref="bottom.target"
       class="order-5 w-2/5 self-center desk:absolute desk:top-1390 desk:left-622 desk:w-252"
-      :class="bottom.reveal('translate-y-[40%]', 'delay-300')"
     >
-      <img
-        class="w-full motion-safe:animate-float [--float-x:-2%] [--float-y:-3%] [--float-rot:-1deg] [--float-time:6s] [--float-delay:-3s]"
-        src="/images/ff-xillan.webp"
-        alt="Dancer reaching up with both hands, seen from above"
-        width="336"
-        height="659"
-        loading="lazy"
-      >
+      <div :class="bottom.reveal('translate-y-[40%]', 'delay-300')">
+        <img
+          class="w-full motion-safe:animate-float [--float-x:-2%] [--float-y:-3%] [--float-rot:-1deg] [--float-time:6s] [--float-delay:-3s]"
+          src="/images/ff-xillan.webp"
+          alt="Dancer reaching up with both hands, seen from above"
+          width="336"
+          height="659"
+          loading="lazy"
+        >
+      </div>
     </div>
   </DesignStage>
 </template>

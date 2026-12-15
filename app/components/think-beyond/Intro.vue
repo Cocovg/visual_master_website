@@ -9,7 +9,7 @@ const columns = useReveal({ threshold: 0.3, repeat: true })
 // `ui` picks the controls: AR viewer (close), branded viewer (camera + "More info"), recorder.
 const screens = [
   { src: '/images/fill-greenscreen.webp', alt: 'Phone screen: AR preview of a green-screen performer', width: 311, height: 311, place: 'desk:left-143', ui: 'viewer', delay: 'delay-0' },
-  { src: '/images/sss-guitar.webp', alt: 'Phone screen: a guitarist placed in a room, with a More info button', width: 532, height: 676, place: 'desk:left-418', ui: 'brand', delay: 'delay-150' },
+  { src: '/images/sss-guitar.webp', alt: 'Phone screen: a guitarist placed in a room, with a More info button', width: 709, height: 900, place: 'desk:left-418', ui: 'brand', delay: 'delay-150' },
   { src: '/images/rubber-greenscreen.webp', alt: 'Phone screen: recording a scene with performers in a room', width: 420, height: 642, place: 'desk:left-693', ui: 'record', delay: 'delay-300' },
 ]
 </script>

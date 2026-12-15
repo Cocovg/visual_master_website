@@ -11,13 +11,15 @@ const cta = useReveal({ threshold: 0.35, repeat: true })
     <div :ref="cta.target" class="pointer-events-none absolute inset-x-0 bottom-0 h-[45%]" aria-hidden="true" />
 
     <!-- the dancer steps in from the right, then sways gently -->
-    <div class="w-3/5 self-end desk:absolute desk:top-20 desk:left-512 desk:w-485" :class="dancer.reveal('translate-x-[30%]', 'delay-150')">
+    <div class="w-3/5 self-end desk:absolute desk:top-40 desk:left-540 desk:w-555" :class="dancer.reveal('translate-x-[30%]', 'delay-150')">
       <img
         class="w-full motion-safe:animate-float [--float-x:-1.5%] [--float-y:-2%] [--float-rot:1.5deg] [--float-time:6.5s]"
         src="/images/wl-witt.webp"
-        alt="WITT dancer in a white shirt and beige trousers, mid-step with one knee raised"
-        width="633"
-        height="763"
+        srcset="/images/wl-witt.webp 719w, /images/wl-witt@2x.webp 1438w"
+        sizes="(min-width: 56.25rem) 51vw, 60vw"
+        alt="WITT dancer in a white shirt, beige trousers and big black boots, kicking one leg out"
+        width="719"
+        height="709"
         loading="lazy"
       >
     </div>

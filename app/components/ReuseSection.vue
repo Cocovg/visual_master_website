@@ -50,8 +50,8 @@ onMounted(() => {
       :class="reveal('-translate-x-[120%]')"
       src="/images/sss-guitar.webp"
       alt="Man playing an acoustic guitar, seen from above"
-      width="532"
-      height="676"
+      width="709"
+      height="900"
       loading="lazy"
     >
 
