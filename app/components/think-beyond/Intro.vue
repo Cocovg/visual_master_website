@@ -1,17 +1,40 @@
 <script setup lang="ts">
 // Page title, two text columns, three phone screens side by side and two more text columns.
 // Coordinates are pixels of the 1100 x 1470 design.
+// Side margins: title ink, text columns and the phone row all run from 138 to 962 (138 from each edge).
 const title = useReveal({ threshold: 0.3, repeat: true })
 const phones = useReveal({ threshold: 0.3, repeat: true })
 const columns = useReveal({ threshold: 0.3, repeat: true })
 
 // Filler content for the phone screens: a photo with a few app controls on top.
-// `ui` picks the controls: AR viewer (close), branded viewer (camera + "More info"), recorder.
+// `ui` picks the controls: AR viewer (close), branded viewer (camera + "More info"), recorder, or none.
+// A screen with `video` plays a muted looping clip instead of a photo; `pauseAt` puts its pause
+// button in a corner where the clip's own on-screen buttons aren't.
 const screens = [
-  { src: '/images/fill-greenscreen.webp', alt: 'Phone screen: AR preview of a green-screen performer', width: 311, height: 311, place: 'desk:left-143', ui: 'viewer', delay: 'delay-0' },
-  { src: '/images/sss-guitar.webp', alt: 'Phone screen: a guitarist placed in a room, with a More info button', width: 709, height: 900, place: 'desk:left-418', ui: 'brand', delay: 'delay-150' },
-  { src: '/images/rubber-greenscreen.webp', alt: 'Phone screen: recording a scene with performers in a room', width: 420, height: 642, place: 'desk:left-693', ui: 'record', delay: 'delay-300' },
+  { src: '/videos/hiigo.mp4', video: true, pauseAt: 'bottom-[3%] left-[6%]', alt: 'Phone screen: Hiigo video by Dutch Rose Media', width: 888, height: 1920, place: 'desk:left-138', ui: 'none', delay: 'delay-0' },
+  { src: '/videos/pyro.mp4', video: true, pauseAt: 'top-[3%] right-[6%]', alt: 'Phone screen: Pyro social video by 4DR studios', width: 888, height: 1920, place: 'desk:left-421', ui: 'none', delay: 'delay-150' },
+  { src: '/videos/clouseau.mp4', video: true, pauseAt: 'bottom-[3%] left-[6%]', alt: 'Phone screen: Clouseau Spark AR video', width: 384, height: 848, place: 'desk:left-704', ui: 'none', delay: 'delay-300' },
 ]
+
+// Each video can be paused and played again: click the video itself or the round button on it.
+// They always play without sound. People who ask for reduced motion get them paused from the start.
+const videos: Record<number, HTMLVideoElement | null> = {}
+const paused = ref<Record<number, boolean>>({})
+function setVideo(i: number, el: unknown) {
+  videos[i] = el as HTMLVideoElement | null
+}
+
+function toggleVideo(i: number) {
+  const v = videos[i]
+  if (!v) return
+  if (v.paused) v.play().catch(() => {})
+  else v.pause()
+}
+
+onMounted(() => {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  for (const v of Object.values(videos)) v?.pause()
+})
 </script>
 
 <template>
@@ -22,7 +45,7 @@ const screens = [
   >
     <div :ref="title.target" class="pointer-events-none absolute inset-x-0 top-0 h-[34%]" aria-hidden="true" />
     <h1
-      class="font-display text-[clamp(2.75rem,13vw,5rem)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-48 desk:left-136 desk:fs-106 desk:whitespace-nowrap"
+      class="font-display text-[clamp(2.75rem,13vw,5rem)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-48 desk:left-135.75 desk:fs-[107.2] desk:whitespace-nowrap"
       :class="title.reveal('translate-y-[30%]')"
     >
       Think beyond
@@ -42,14 +65,43 @@ const screens = [
     <div :ref="phones.target" class="pointer-events-none absolute inset-x-0 top-[34%] h-[36%]" aria-hidden="true" />
     <div class="flex w-full justify-center gap-[3%] desk:contents">
       <figure
-        v-for="s in screens"
+        v-for="(s, i) in screens"
         :key="s.src"
         class="relative m-0 aspect-[258/484] w-[31%] overflow-hidden bg-[#0b0410] shadow-[0_18px_40px_rgb(0_0_0/0.5)] desk:absolute desk:top-532 desk:w-258"
         :class="[s.place, phones.reveal('translate-y-[18%]', s.delay)]"
       >
         <!-- the screen, inside the dark phone edges -->
         <div class="absolute inset-y-0 inset-x-[5%] overflow-hidden">
-          <img class="size-full object-cover" :src="s.src" :alt="s.alt" :width="s.width" :height="s.height" loading="lazy">
+          <template v-if="s.video">
+            <video
+              :ref="(el) => setVideo(i, el)"
+              class="size-full cursor-pointer object-cover"
+              :src="s.src"
+              :aria-label="s.alt"
+              :width="s.width"
+              :height="s.height"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              @click="toggleVideo(i)"
+              @play="paused[i] = false"
+              @pause="paused[i] = true"
+            />
+            <button
+              type="button"
+              class="absolute grid size-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost desk:size-30"
+              :class="s.pauseAt"
+              :aria-label="paused[i] ? 'Play video' : 'Pause video'"
+              :aria-pressed="!!paused[i]"
+              @click="toggleVideo(i)"
+            >
+              <svg v-if="paused[i]" class="w-[45%] translate-x-[8%]" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" /></svg>
+              <svg v-else class="w-[45%]" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zm7 0h4v15h-4z" fill="currentColor" /></svg>
+            </button>
+          </template>
+          <img v-else class="size-full object-cover" :src="s.src" :alt="s.alt" :width="s.width" :height="s.height" loading="lazy">
 
           <!-- AR viewer: hand icon and close button -->
           <template v-if="s.ui === 'viewer'">
@@ -69,7 +121,7 @@ const screens = [
           </template>
 
           <!-- recorder: toolbar, close button and record button -->
-          <template v-else>
+          <template v-else-if="s.ui === 'record'">
             <span class="absolute top-[3%] left-1/2 h-[6%] w-[26%] -translate-x-1/2 rounded-md bg-black/35" aria-hidden="true" />
             <span class="absolute top-[3%] right-[6%] text-[0.75rem] leading-none text-white desk:fs-[16]" aria-hidden="true">✕</span>
             <span class="absolute bottom-[5%] left-1/2 aspect-square w-[15%] -translate-x-1/2 rounded-full border-[3px] border-white bg-[#e11414]" aria-hidden="true" />
