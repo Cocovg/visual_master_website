@@ -30,9 +30,9 @@ const fields = [
 const top = useReveal({ threshold: 0.25, repeat: true })
 const bottom = useReveal({ threshold: 0.3, repeat: true })
 
-// shared look of the fields: slim, barely tinted pills with light text, like the calm form on
-// the 4DR Studios site (there: 5% grey on white; here: 6% white on the dark night)
-const field = 'block w-full rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 font-body text-sm font-light text-frost placeholder:text-frost/45 outline-none transition-colors hover:border-white/20 focus:border-frost/60 focus:bg-white/[0.09] desk:px-15 desk:py-0 desk:fs-[12.5]'
+// shared look of the fields: slim, barely tinted boxes with light text and the same corners as the map,
+// in the calm style of the 4DR Studios site form (there: 5% grey on white; here: 6% white on the dark night)
+const field = 'block w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2 font-body text-sm font-light text-frost placeholder:text-frost/45 outline-none transition-colors hover:border-white/20 focus:border-frost/60 focus:bg-white/[0.09] desk:rounded-[calc(var(--spacing)*10)] desk:px-15 desk:py-0 desk:fs-[12.5]'
 </script>
 
 <template>
@@ -40,9 +40,11 @@ const field = 'block w-full rounded-full border border-white/10 bg-white/[0.06] 
     <div :ref="top.target" class="pointer-events-none absolute inset-x-0 top-0 h-[50%]" aria-hidden="true" />
 
     <h1
-      class="font-display text-[clamp(3rem,15vw,5.5rem)] leading-[0.9] font-black uppercase desk:absolute desk:top-44 desk:left-131 desk:fs-163"
+      class="-ml-[0.03em] font-display text-[calc(100cqw/5.02)] leading-[0.9] font-black uppercase desk:absolute desk:top-44 desk:left-131 desk:ml-0 desk:fs-163"
       :class="top.reveal('translate-y-[30%]')"
     >
+      <!-- on phones the word runs exactly as wide as the form below: the form width (100cqw)
+           divided by the ink width of CONTACT (5.02em) -->
       Contact
     </h1>
 
@@ -73,7 +75,7 @@ const field = 'block w-full rounded-full border border-white/10 bg-white/[0.06] 
         <textarea
           v-model="form.message"
           :class="field"
-          class="min-h-28 resize-none rounded-[1rem] desk:h-full desk:min-h-0 desk:rounded-[calc(var(--spacing)*15)] desk:py-10"
+          class="min-h-28 resize-none desk:h-full desk:min-h-0 desk:py-10"
           name="message"
           placeholder="Message*"
           required
@@ -83,7 +85,7 @@ const field = 'block w-full rounded-full border border-white/10 bg-white/[0.06] 
       <div class="flex flex-wrap items-center gap-4 desk:mt-22">
         <button
           type="submit"
-          class="h-9 w-32 rounded-full bg-frost/90 font-body text-sm font-medium text-ink transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost desk:h-34 desk:w-125 desk:fs-[12.5]"
+          class="h-9 w-32 rounded-xl bg-frost/90 font-body text-sm font-medium text-ink transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost desk:h-34 desk:w-125 desk:rounded-[calc(var(--spacing)*10)] desk:fs-[12.5]"
         >
           Send
         </button>

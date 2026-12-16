@@ -14,6 +14,8 @@ const models = new Map<string, Promise<import('three').Object3D>>()
 //        negative turns the other way
 // Three.js is only loaded in the browser, and only renders while the model is on screen.
 // With reduced motion the model stands still at its angle.
+// Visitors can also turn it themselves: drag sideways (a full box width is one full turn),
+// or focus it and use the arrow keys. Vertical swipes on phones still scroll the page.
 const props = withDefaults(defineProps<{
   src: string
   label: string
@@ -21,6 +23,8 @@ const props = withDefaults(defineProps<{
   tilt?: number
   sweep?: number
 }>(), { angle: 0, tilt: 0, sweep: 240 })
+// turn: how far it has turned from `angle`, in degrees, every time it is drawn
+const emit = defineEmits<{ turn: [degrees: number] }>()
 
 const host = ref<HTMLDivElement | null>(null)
 const ready = ref(false)
@@ -112,19 +116,21 @@ onMounted(async () => {
   const sweep = THREE.MathUtils.degToRad(props.sweep)
   let shown = start // the angle on screen, which eases towards the scroll angle
   let raf = 0
+  let turned = 0 // how far the visitor has turned it by hand, in radians
 
   // the angle for the current scroll position: `angle` with the model in the middle of
   // the screen, turning by `sweep` from entering at the bottom to leaving at the top
   function target() {
-    if (reduce) return start
+    if (reduce) return start + turned
     const r = el!.getBoundingClientRect()
     const vh = window.innerHeight
     const t = (vh / 2 - (r.top + r.height / 2)) / (vh + r.height) // -0.5 .. 0.5 while on screen
-    return start + t * sweep
+    return start + turned + t * sweep
   }
   function draw() {
     turntable.rotation.y = shown
     renderer.render(scene, camera)
+    emit('turn', THREE.MathUtils.radToDeg(shown - start))
   }
   // ease towards the scroll angle so the turn stays smooth between scroll events
   function tick() {
@@ -138,6 +144,38 @@ onMounted(async () => {
   function onScroll() {
     if (!raf) raf = requestAnimationFrame(tick)
   }
+
+  // turning it by hand
+  let dragFrom: { x: number, turned: number, id: number } | null = null
+  function onDown(e: PointerEvent) {
+    if (e.button !== 0) return
+    dragFrom = { x: e.clientX, turned, id: e.pointerId }
+    el!.setPointerCapture(e.pointerId)
+    el!.dataset.dragging = ''
+  }
+  function onMove(e: PointerEvent) {
+    if (!dragFrom || e.pointerId !== dragFrom.id) return
+    turned = dragFrom.turned + ((e.clientX - dragFrom.x) / (el!.clientWidth || 1)) * Math.PI * 2
+    if (reduce) shown = target()
+    onScroll()
+  }
+  function onUp(e: PointerEvent) {
+    if (!dragFrom || e.pointerId !== dragFrom.id) return
+    dragFrom = null
+    delete el!.dataset.dragging
+  }
+  function onKey(e: KeyboardEvent) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    e.preventDefault()
+    turned += THREE.MathUtils.degToRad(e.key === 'ArrowRight' ? 20 : -20)
+    if (reduce) shown = target()
+    onScroll()
+  }
+  el.addEventListener('pointerdown', onDown)
+  el.addEventListener('pointermove', onMove)
+  el.addEventListener('pointerup', onUp)
+  el.addEventListener('pointercancel', onUp)
+  el.addEventListener('keydown', onKey)
   function play() {
     shown = target()
     draw()
@@ -169,6 +207,11 @@ onMounted(async () => {
 
   stop = () => {
     pause()
+    el.removeEventListener('pointerdown', onDown)
+    el.removeEventListener('pointermove', onMove)
+    el.removeEventListener('pointerup', onUp)
+    el.removeEventListener('pointercancel', onUp)
+    el.removeEventListener('keydown', onKey)
     sizer.disconnect()
     watcher.disconnect()
     renderer.dispose()
@@ -183,8 +226,9 @@ onBeforeUnmount(() => stop())
   <div
     ref="host"
     role="img"
-    :aria-label="label"
-    class="relative transition-opacity duration-700"
+    :aria-label="`${label}. Drag sideways or use the arrow keys to turn it.`"
+    tabindex="0"
+    class="relative cursor-grab touch-pan-y transition-opacity duration-700 select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-frost data-dragging:cursor-grabbing"
     :class="ready ? 'opacity-100' : 'opacity-0'"
   />
 </template>

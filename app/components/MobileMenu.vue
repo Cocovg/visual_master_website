@@ -95,15 +95,19 @@ onBeforeUnmount(() => {
         @click="open ? close() : (open = true)"
       >
         {{ open ? 'Close' : 'Menu' }}
-        <!-- two bars that turn into a cross -->
-        <span class="relative block h-3 w-5" aria-hidden="true">
+        <!-- three lines; when open the outer two cross into an X and the middle one fades out -->
+        <span class="relative block h-3.5 w-5" aria-hidden="true">
           <span
             class="absolute inset-x-0 h-0.5 rounded bg-current transition-[top,rotate] duration-300"
-            :class="open ? 'top-[5px] rotate-45' : 'top-0'"
+            :class="open ? 'top-1.5 rotate-45' : 'top-0'"
+          />
+          <span
+            class="absolute inset-x-0 top-1.5 h-0.5 rounded bg-current transition-[opacity,scale] duration-200"
+            :class="open ? 'scale-x-0 opacity-0' : ''"
           />
           <span
             class="absolute inset-x-0 h-0.5 rounded bg-current transition-[top,rotate] duration-300"
-            :class="open ? 'top-[5px] -rotate-45' : 'top-2.5'"
+            :class="open ? 'top-1.5 -rotate-45' : 'top-3'"
           />
         </span>
       </button>

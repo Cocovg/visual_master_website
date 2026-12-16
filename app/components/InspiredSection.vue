@@ -2,10 +2,11 @@
 // The cut-outs, positioned in pixels of the 1100 x 1060 design.
 // `from` is where each one starts before it moves in: the dancer from the left,
 // the basketball player from below, the guitarist from the right. `delay` staggers them.
+// `mobile`: below the desk breakpoint they sit side by side at playful, different heights and tilts.
 const people = [
-  { src: '/images/inspired-dancer.webp', alt: 'Dancer in a black crop top and baggy trousers, arms spread', width: 403, height: 519, place: 'desk:left-172 desk:top-262 desk:w-300', from: '-translate-x-[70%] translate-y-[15%] -rotate-12', delay: 'delay-0' },
-  { src: '/images/vodafone-basketball.webp', alt: 'Basketball player dribbling', width: 411, height: 487, place: 'desk:left-396 desk:top-307 desk:w-284', from: 'translate-y-[60%]', delay: 'delay-150' },
-  { src: '/images/steve-guitar.webp', alt: 'Guitarist with a white electric guitar', width: 493, height: 960, place: 'desk:left-649 desk:top-217 desk:w-338', from: 'translate-x-[70%] translate-y-[15%] rotate-12', delay: 'delay-300' },
+  { src: '/images/inspired-dancer.webp', alt: 'Dancer in a black crop top and baggy trousers, arms spread', width: 403, height: 519, place: 'desk:left-172 desk:top-262 desk:w-300', mobile: 'max-desk:w-[38%] max-desk:mb-[18%] max-desk:-mr-[6%] max-desk:-rotate-6', from: '-translate-x-[70%] translate-y-[15%] -rotate-12', delay: 'delay-0' },
+  { src: '/images/vodafone-basketball.webp', alt: 'Basketball player dribbling', width: 411, height: 487, place: 'desk:left-396 desk:top-307 desk:w-284', mobile: 'max-desk:relative max-desk:z-10 max-desk:w-[36%] max-desk:mb-0 max-desk:rotate-3', from: 'translate-y-[60%]', delay: 'delay-150' },
+  { src: '/images/steve-guitar.webp', alt: 'Guitarist with a white electric guitar', width: 493, height: 960, place: 'desk:left-649 desk:top-217 desk:w-338', mobile: 'max-desk:w-[32%] max-desk:mb-[30%] max-desk:-ml-[6%] max-desk:rotate-6', from: 'translate-x-[70%] translate-y-[15%] rotate-12', delay: 'delay-300' },
 ]
 
 // The photos move in once a third of the section is on screen, and again every time you
@@ -31,7 +32,7 @@ const ribbon = [
       v-for="p in people"
       :key="p.src"
       class="w-[32%] desk:absolute"
-      :class="[p.place, reveal(p.from, p.delay)]"
+      :class="[p.place, p.mobile, reveal(p.from, p.delay)]"
       :src="p.src"
       :alt="p.alt"
       :width="p.width"

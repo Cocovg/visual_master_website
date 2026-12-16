@@ -8,9 +8,11 @@ const { target: section, reveal } = useReveal({ threshold: 0.3, repeat: true })
 <template>
   <DesignStage id="introduction" ref="section" :height="565" class="bg-night">
     <h1
-      class="font-display text-[clamp(3rem,14vw,5rem)] leading-none font-black tracking-[-0.01em] whitespace-nowrap text-frost uppercase desk:absolute desk:top-49 desk:left-132 desk:fs-142"
+      class="-ml-[0.04em] font-display text-[calc(min(100cqw,36rem)/5.8)] leading-none font-black tracking-[-0.01em] whitespace-nowrap text-frost uppercase desk:absolute desk:top-49 desk:left-132 desk:ml-0 desk:fs-142"
       :class="reveal('translate-y-[30%]')"
     >
+      <!-- on phones the title runs exactly as wide as the text below: the text width (100cqw,
+           capped at 36rem like the text) divided by the ink width of FAST & FAIR (5.8em) -->
       Fast &amp; Fair
     </h1>
 

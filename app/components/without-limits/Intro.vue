@@ -3,7 +3,7 @@
 // Coordinates are pixels of the 1100 x 1359 design.
 const title = useReveal({ threshold: 0.3, repeat: true })
 const clip = useReveal({ threshold: 0.3, repeat: true })
-const columns = useReveal({ threshold: 0.3, repeat: true })
+const columns = useReveal({ threshold: 0.05, repeat: true }) // plays as soon as the text starts to show
 
 // The ribbon flows in from the left, dips behind Anneke and rises again off the right edge.
 const ribbon = [
@@ -18,12 +18,15 @@ const ribbon = [
     <!-- the title and introduction play together -->
     <div :ref="title.target" class="pointer-events-none absolute inset-x-0 top-0 h-[32%]" aria-hidden="true" />
     <h1
-      class="font-display text-[clamp(3rem,14vw,5rem)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-59 desk:left-134 desk:fs-165 desk:leading-[0.794]"
+      class="font-display text-[calc(min(100cqw,36rem)/4.907)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-59 desk:left-134 desk:fs-165 desk:leading-[0.794]"
       :class="title.reveal('translate-y-[30%]')"
     >
-      <!-- per-line letter-spacing so both words are as wide as in the design -->
-      <span class="block tracking-[-0.01em]">Without</span>
-      <span class="block tracking-[0.277em]">Limits</span>
+      <!-- per-line letter-spacing so both words are as wide as in the design. On mobile both
+           words run exactly as wide as the text below: the font size is the text width (the section's
+           inner width, 100cqw, capped at 36rem like the text) divided
+           by the ink width of WITHOUT (4.907em), and LIMITS is spaced and nudged to match it. -->
+      <span class="-ml-[0.01em] block tracking-[-0.01em] desk:ml-0">Without</span>
+      <span class="-ml-[0.04em] block tracking-[0.3033em] desk:ml-0 desk:tracking-[0.277em]">Limits</span>
     </h1>
 
     <div
@@ -49,12 +52,13 @@ const ribbon = [
       </picture>
     </div>
 
-    <div :ref="columns.target" class="pointer-events-none absolute inset-x-0 bottom-0 h-[21%]" aria-hidden="true" />
+    <!-- trigger: starts exactly where the text starts (design y 1063) -->
+    <div :ref="columns.target" class="pointer-events-none absolute inset-x-0 top-[78.2%] bottom-0" aria-hidden="true" />
     <div
       v-for="i in [0, 1]"
       :key="i"
       class="copy font-display text-sm leading-[1.4] text-[#8b7a9c] desk:absolute desk:top-1063 desk:w-392 desk:fs-[10.3] desk:leading-[1.26] desk:text-[#7a6a8c] desk:[--para-gap:calc(var(--spacing)*12)]"
-      :class="[i ? 'desk:left-560' : 'desk:left-128', columns.reveal('translate-y-[12%]', i ? 'delay-300' : 'delay-150')]"
+      :class="[i ? 'desk:left-560' : 'desk:left-128', columns.reveal('translate-y-[12%]', i ? 'delay-150' : '')]"
     >
       <p>{{ loremIntroA }}</p>
       <p>{{ loremIntroB }}</p>

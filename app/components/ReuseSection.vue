@@ -41,7 +41,9 @@ onMounted(() => {
     <!-- the ribbon is the same dark purple as the title here -->
     <RibbonPath ref="ribbonEl" :paths="ribbon" :height="1183" color="stroke-ink" @progress="onRibbon" />
 
-    <h2 class="font-display text-[clamp(2.25rem,10vw,3.5rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-143 desk:fs-66">
+    <!-- on mobile "without limits" runs exactly as wide as the text: the text width divided by
+         the ink width of that line (8.613em), nudged left by its side bearing -->
+    <h2 class="-ml-[0.01em] font-display text-[min(calc((100vw-3rem)/8.613),4.18rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-143 desk:ml-0 desk:fs-66">
       Re-use<br>without limits
     </h2>
 

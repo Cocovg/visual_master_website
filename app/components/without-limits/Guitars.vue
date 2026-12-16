@@ -19,9 +19,20 @@ const words = [
   { text: 'Unrestricted', place: 'desk:top-1290 desk:left-420', from: 'translate-x-[40%]' },
 ]
 
-// On phones only the first model shows, with the three words stacked under it.
-// each third of the section plays its player and word when it comes into view
+// each third of the section plays its player and word when it comes into view (desktop)
 const parts = players.map(() => useReveal({ threshold: 0.3, repeat: true }))
+
+// On phones only the first model shows, with one word centred under it. Every third of a
+// turn (by scrolling or dragging) the next word slides in; turning back brings the last one back.
+const current = ref(0)
+function onTurn(degrees: number) {
+  current.value = ((Math.round(degrees / 120) % 3) + 3) % 3
+}
+// where each word waits: the one before above, the one after below
+function wordState(i: number) {
+  if (i === current.value) return 'max-desk:opacity-100 max-desk:translate-y-0'
+  return i === (current.value + 2) % 3 ? 'max-desk:opacity-0 max-desk:-translate-y-full' : 'max-desk:opacity-0 max-desk:translate-y-full'
+}
 </script>
 
 <template>
@@ -37,23 +48,47 @@ const parts = players.map(() => useReveal({ threshold: 0.3, repeat: true }))
       aria-hidden="true"
     />
 
-    <template v-for="(p, i) in players" :key="p.word">
-      <div class="aspect-[360/560] w-3/4 self-center desk:absolute desk:block desk:aspect-auto" :class="[p.box, i ? 'hidden' : '', parts[i]!.reveal(p.from)]">
+    <!-- phones: the first model with one word centred under it. On desktop these wrappers
+         disappear (display: contents) and everything is placed on the design grid. -->
+    <div class="-mt-10 w-full desk:contents">
+      <div class="mx-auto aspect-[360/560] w-3/4 desk:absolute desk:mx-0 desk:aspect-auto" :class="[players[0]!.box, parts[0]!.reveal(players[0]!.from)]">
         <TurntableModel
           class="size-full"
           src="/models/dylan.glb"
           label="3D model of Dylan playing a blue electric guitar, turning slowly"
-          :angle="p.angle"
-          :tilt="p.tilt"
-          :sweep="p.sweep"
+          :angle="players[0]!.angle"
+          :tilt="players[0]!.tilt"
+          :sweep="players[0]!.sweep"
+          @turn="onTurn"
         />
       </div>
-      <p
-        class="font-display text-[clamp(2rem,10vw,3.5rem)] leading-none font-black text-[#250345] uppercase [paint-order:stroke_fill] [-webkit-text-stroke:3px_#fdf4fe] tracking-[-0.03em] desk:absolute desk:fs-73 desk:[-webkit-text-stroke-width:calc(var(--spacing)*4)]"
-        :class="[words[i]!.place, parts[i]!.reveal(words[i]!.from, 'delay-150')]"
-      >
-        {{ words[i]!.text }}
-      </p>
-    </template>
+      <div class="mt-6 grid overflow-hidden py-1 text-center desk:contents">
+        <p
+          v-for="(w, i) in words"
+          :key="w.text"
+          class="font-display text-[clamp(2rem,10vw,3.5rem)] leading-none font-black text-[#250345] uppercase [grid-area:1/1] [paint-order:stroke_fill] [-webkit-text-stroke:3px_#fdf4fe] tracking-[-0.03em] max-desk:transition-[opacity,translate] max-desk:duration-500 max-desk:ease-[cubic-bezier(0.22,1,0.36,1)] desk:absolute desk:text-left desk:fs-73 desk:[-webkit-text-stroke-width:calc(var(--spacing)*4)]"
+          :class="[w.place, wordState(i), parts[i]!.reveal(w.from, 'delay-150')]"
+        >
+          {{ w.text }}
+        </p>
+      </div>
+    </div>
+
+    <!-- the other two models, on desktop only -->
+    <div
+      v-for="(p, i) in players.slice(1)"
+      :key="p.word"
+      class="hidden desk:absolute desk:block"
+      :class="[p.box, parts[i + 1]!.reveal(p.from)]"
+    >
+      <TurntableModel
+        class="size-full"
+        src="/models/dylan.glb"
+        label="3D model of Dylan playing a blue electric guitar, turning slowly"
+        :angle="p.angle"
+        :tilt="p.tilt"
+        :sweep="p.sweep"
+      />
+    </div>
   </DesignStage>
 </template>

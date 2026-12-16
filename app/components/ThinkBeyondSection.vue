@@ -30,6 +30,15 @@ const ribbon = [
       <p>{{ loremXL }}</p>
     </div>
 
+    <!-- label above the ribbon; the arrow sits on the ribbon below it. Placed before the photos so
+         that on mobile it comes right after the text, above the pictures. -->
+    <ArrowLink
+      class="gap-4 self-start text-lg text-frost desk:absolute desk:top-498 desk:left-447 desk:w-276 desk:flex-col desk:items-end desk:gap-7 desk:fs-30 desk:[&>span]:self-start [&_svg]:h-[1.3em] [&_svg]:w-[1.6em] desk:[&_svg]:text-night"
+      to="/think-beyond"
+      label="Get informed"
+      :slide="230"
+    />
+
     <figure
       v-for="(p, i) in photos"
       :key="p.src"
@@ -41,14 +50,6 @@ const ribbon = [
         <img class="size-full object-cover" :src="p.src" :alt="p.alt" :width="p.width" :height="p.height" loading="lazy">
       </span>
     </figure>
-
-    <!-- label above the ribbon; the arrow sits on the ribbon below it -->
-    <ArrowLink
-      class="gap-4 self-start text-lg text-frost desk:absolute desk:top-498 desk:left-447 desk:w-276 desk:flex-col desk:items-end desk:gap-7 desk:fs-30 desk:[&>span]:self-start [&_svg]:h-[1.3em] [&_svg]:w-[1.6em] desk:[&_svg]:text-night"
-      to="/think-beyond"
-      label="Get informed"
-      :slide="230"
-    />
   </DesignStage>
 </template>
 

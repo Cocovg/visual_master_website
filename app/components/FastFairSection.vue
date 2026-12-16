@@ -42,8 +42,9 @@ const { target: section, shown, armed } = useReveal({ threshold: 0.35, repeat: t
     >
       <!-- both words are spaced out to the same width, as in the design -->
       <span class="tracking-[0.108em]">Fast</span><br><span class="tracking-[0.226em]">Fair</span>
-      <!-- big Inter ampersand straddling both lines, tucked behind the T and R -->
-      <span class="absolute top-[-0.1em] left-[1.25em] -z-[5] font-display text-[2.2em] leading-none font-bold tracking-normal text-amp desk:-top-16 desk:left-172 desk:fs-162" aria-label="and">&amp;</span>
+      <!-- big Inter ampersand straddling both lines, tucked behind the T and R; the mobile
+           em values are the desktop design px divided by the & size (162), so it scales with the title -->
+      <span class="absolute top-[-0.0987em] left-[1.0614em] -z-[5] font-display text-[2.132em] leading-none font-bold tracking-normal text-amp desk:-top-16 desk:left-172 desk:fs-162" aria-label="and">&amp;</span>
     </h2>
 
     <div class="copy text-[11px] leading-[1.42] text-[#ddd3e6] desk:absolute desk:top-340 desk:left-136 desk:w-384 desk:fs-[11] desk:leading-[1.19] desk:[--para-gap:calc(var(--spacing)*13)]">

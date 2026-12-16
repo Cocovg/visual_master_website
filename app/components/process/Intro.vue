@@ -17,9 +17,11 @@ const ribbon = [
 
     <div :ref="top.target" class="pointer-events-none absolute inset-x-0 top-0 h-[40%]" aria-hidden="true" />
     <h1
-      class="font-display text-[clamp(3rem,15vw,5.5rem)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-30 desk:left-130 desk:fs-178"
+      class="-ml-[0.04em] font-display text-[calc(min(100cqw,36rem)/4.736)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-30 desk:left-130 desk:ml-0 desk:fs-178"
       :class="top.reveal('translate-y-[30%]')"
     >
+      <!-- on phones the word runs exactly as wide as the text below: the text width (100cqw,
+           capped at 36rem like the text) divided by the ink width of PROCESS (4.736em) -->
       Process
     </h1>
 
