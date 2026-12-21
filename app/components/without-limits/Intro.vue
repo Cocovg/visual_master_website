@@ -58,7 +58,7 @@ const ribbon = [
       v-for="i in [0, 1]"
       :key="i"
       class="copy font-display text-sm leading-[1.4] text-[#8b7a9c] desk:absolute desk:top-1063 desk:w-392 desk:fs-[10.3] desk:leading-[1.26] desk:text-[#7a6a8c] desk:[--para-gap:calc(var(--spacing)*12)]"
-      :class="[i ? 'desk:left-560' : 'desk:left-128', columns.reveal('translate-y-[12%]', i ? 'delay-150' : '')]"
+      :class="[i ? 'desk:left-570' : 'desk:left-138', columns.reveal('translate-y-[12%]', i ? 'delay-150' : '')]"
     >
       <p>{{ loremIntroA }}</p>
       <p>{{ loremIntroB }}</p>

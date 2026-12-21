@@ -43,7 +43,7 @@ onMounted(() => {
 
     <!-- on mobile "without limits" runs exactly as wide as the text: the text width divided by
          the ink width of that line (8.613em), nudged left by its side bearing -->
-    <h2 class="-ml-[0.01em] font-display text-[min(calc((100vw-3rem)/8.613),4.18rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-143 desk:ml-0 desk:fs-66">
+    <h2 class="-ml-[0.01em] font-display text-[min(calc((100vw-3rem)/8.613),4.18rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-135 desk:ml-0 desk:fs-66">
       Re-use<br>without limits
     </h2>
 

@@ -21,11 +21,11 @@ const ribbon = [
   <DesignStage id="think-beyond" ref="section" :height="953" class="bg-night">
     <RibbonPath :paths="ribbon" :height="953" />
 
-    <h2 class="font-display text-[clamp(2.25rem,11vw,3.5rem)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-143 desk:left-143 desk:fs-78 desk:whitespace-nowrap">
+    <h2 class="font-display text-[clamp(2.25rem,11vw,3.5rem)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-143 desk:left-136 desk:fs-78 desk:whitespace-nowrap">
       Think beyond
     </h2>
 
-    <div class="copy text-sm leading-[1.4] text-[#a493b4] desk:absolute desk:top-244 desk:left-148 desk:w-220 desk:fs-[9.3] desk:leading-[1.15] desk:text-[#7d6990] desk:[--para-gap:calc(var(--spacing)*21)]">
+    <div class="copy text-sm leading-[1.4] text-[#a493b4] desk:absolute desk:top-244 desk:left-138 desk:w-220 desk:fs-[9.3] desk:leading-[1.15] desk:text-[#7d6990] desk:[--para-gap:calc(var(--spacing)*21)]">
       <p>{{ loremXL }}</p>
       <p>{{ loremXL }}</p>
     </div>

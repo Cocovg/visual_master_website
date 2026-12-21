@@ -25,7 +25,7 @@ const cta = useReveal({ threshold: 0.35, repeat: true })
     </div>
 
     <div
-      class="copy font-display text-sm leading-[1.4] text-[#8b7a9c] desk:absolute desk:top-225 desk:left-141 desk:w-392 desk:fs-[10.3] desk:leading-[1.26] desk:text-[#7a6a8c] desk:[--para-gap:calc(var(--spacing)*12)]"
+      class="copy font-display text-sm leading-[1.4] text-[#8b7a9c] desk:absolute desk:top-225 desk:left-138 desk:w-392 desk:fs-[10.3] desk:leading-[1.26] desk:text-[#7a6a8c] desk:[--para-gap:calc(var(--spacing)*12)]"
       :class="dancer.reveal('translate-y-[12%]')"
     >
       <p>{{ loremIntroA }}</p>
@@ -34,7 +34,7 @@ const cta = useReveal({ threshold: 0.35, repeat: true })
 
     <!-- dark purple letters with a thin white outline; the second line is indented -->
     <h2
-      class="order-2 flex flex-col font-display text-[clamp(2.25rem,11vw,4rem)] leading-[1.05] font-black text-[#250345] uppercase [paint-order:stroke_fill] [-webkit-text-stroke:3px_#fdf4fe] desk:absolute desk:top-712 desk:left-138 desk:fs-104 desk:leading-[1.19] desk:[-webkit-text-stroke-width:calc(var(--spacing)*5)]"
+      class="order-2 flex flex-col font-display text-[clamp(2.25rem,11vw,4rem)] leading-[1.05] font-black text-[#250345] uppercase [paint-order:stroke_fill] [-webkit-text-stroke:3px_#fdf4fe] desk:absolute desk:top-712 desk:left-134 desk:fs-104 desk:leading-[1.19] desk:[-webkit-text-stroke-width:calc(var(--spacing)*5)]"
     >
       <span :class="cta.reveal('-translate-x-[25%]')">Re-use your</span>
       <span class="desk:ml-178" :class="cta.reveal('translate-x-[25%]', 'delay-150')">creativity</span>

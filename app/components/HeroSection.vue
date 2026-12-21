@@ -51,17 +51,17 @@ const current = ref<number | null>(null)
 
     <h1
       v-dither
-      class="font-display text-[clamp(3rem,15vw,5rem)] leading-[0.78] font-black tracking-normal text-frost uppercase desk:absolute desk:top-98 desk:left-140 desk:fs-100"
+      class="font-display text-[clamp(3rem,15vw,5rem)] leading-[0.78] font-black tracking-normal text-frost uppercase desk:absolute desk:top-98 desk:left-136 desk:fs-100"
     >
       <!-- per-line letter-spacing so both words match the design widths -->
       <span class="tracking-[0.106em]">Visual</span><br>Master
     </h1>
 
-    <div class="copy text-[15px] leading-[1.6] text-[#e4e1ee] desk:absolute desk:top-280 desk:left-140 desk:w-385 desk:fs-[10.5] desk:leading-[1.24] desk:text-[#cbc8d6]">
+    <div class="copy text-[15px] leading-[1.6] text-[#e4e1ee] desk:absolute desk:top-280 desk:left-138 desk:w-385 desk:fs-[10.5] desk:leading-[1.24] desk:text-[#cbc8d6]">
       <p>{{ loremLarge }}</p>
     </div>
 
-    <img class="hidden desk:absolute desk:block desk:top-549 desk:left-140 desk:w-195" src="/images/4dr-logo.svg" alt="4DR studios" width="538" height="186">
+    <img class="hidden desk:absolute desk:block desk:top-549 desk:left-138 desk:w-195" src="/images/4dr-logo.svg" alt="4DR studios" width="538" height="186">
 
     <a href="#get-inspired" class="hidden animate-bounce text-frost desk:absolute desk:top-605 desk:left-528 desk:block desk:w-44" aria-label="Scroll down">
       <svg class="h-auto w-full" viewBox="0 0 40 20" aria-hidden="true">
