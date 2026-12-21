@@ -22,11 +22,11 @@ const current = ref<number | null>(null)
     <img
       class="order-5 w-full motion-safe:animate-slide-up drop-shadow-[0_20px_30px_rgb(43_13_62/0.3)] desk:absolute desk:top-95 desk:left-488 desk:w-611"
       src="/images/anneke-hero.webp"
-      srcset="/images/anneke-hero.webp 872w, /images/anneke-hero@2x.webp 1744w"
+      srcset="/images/anneke-hero.webp 872w, /images/anneke-hero@2x.webp 1726w"
       sizes="(min-width: 56.25rem) 56vw, 100vw"
       alt="Anneke sitting on the floor"
       width="872"
-      height="841"
+      height="828"
       fetchpriority="high"
     >
 

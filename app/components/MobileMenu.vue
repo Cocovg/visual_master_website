@@ -8,7 +8,7 @@
 // The Menu button opens a full-screen menu with large links, the current page in light blue,
 // and the studio's phone and e-mail at the bottom.
 const links = [
-  { label: 'Home', href: '/' },
+  { label: 'Introduction', href: '/' },
   { label: 'Fast & Fair', href: '/fast-fair' },
   { label: 'Without Limits', href: '/without-limits' },
   { label: 'Think Beyond', href: '/think-beyond' },

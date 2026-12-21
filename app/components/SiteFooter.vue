@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const links = [
-  { label: 'Home', href: '/' },
+  { label: 'Introduction', href: '/' },
   { label: 'Fast & Fair', href: '/fast-fair' },
   { label: 'Without Limits', href: '/without-limits' },
   { label: 'Think Beyond', href: '/think-beyond' },

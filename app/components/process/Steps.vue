@@ -14,7 +14,7 @@ const steps = [
     title: 'Add some flair',
     titlePlace: 'desk:right-142',
     copyPlace: 'desk:left-522 desk:w-442',
-    img: { src: '/images/pr-drummer.webp', srcset: '/images/pr-drummer.webp 420w, /images/pr-drummer@2x.webp 840w', sizes: '(min-width: 56.25rem) 27vw, 80vw', alt: 'Drummer in a denim shirt and patterned trousers, sitting on a stool with drumsticks raised', width: 420, height: 675, place: 'desk:left-80 desk:w-292', from: '-translate-x-[20%]' },
+    img: { src: '/images/pr-drummer.webp', srcset: '/images/pr-drummer.webp 444w, /images/pr-drummer@2x.webp 889w', sizes: '(min-width: 56.25rem) 27vw, 80vw', alt: 'Drummer in a denim shirt and patterned trousers, sitting on a stool with drumsticks raised', width: 444, height: 681, place: 'max-desk:w-[85%] desk:left-71 desk:w-309', from: '-translate-x-[20%]' },
     gap: 147,
   },
   {
