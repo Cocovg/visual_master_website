@@ -42,13 +42,16 @@ onMounted(() => {
     <RibbonPath ref="ribbonEl" :paths="ribbon" :height="1183" color="stroke-ink" @progress="onRibbon" />
 
     <!-- on mobile "without limits" runs exactly as wide as the text: the text width divided by
-         the ink width of that line (8.613em), nudged left by its side bearing -->
-    <h2 class="-ml-[0.01em] font-display text-[min(calc((100vw-3rem)/8.613),4.18rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-135 desk:ml-0 desk:fs-66">
-      Re-use<br>without limits
+         the ink width of that line (8.613em), nudged left by its side bearing. On phones "limits" gets
+         its own line, and the title sits in front of the guitarist. -->
+    <h2 class="relative z-10 mt-20 -ml-[0.01em] font-display text-[min(calc((100vw-3rem)/8.613),4.18rem)] leading-[0.86] font-black text-ink uppercase desk:absolute desk:top-318 desk:left-135 desk:mt-0 desk:ml-0 desk:fs-66">
+      Re-use<br>without<br class="desk:hidden"> limits
     </h2>
 
+    <!-- on phones the guitarist steps out to the right and up behind the title, for a playful
+         zigzag with the woman below -->
     <img
-      class="w-2/3 self-start desk:absolute desk:top-448 desk:left-33 desk:w-407"
+      class="-mt-28 ml-[33%] w-2/3 self-start desk:absolute desk:top-448 desk:left-33 desk:mt-0 desk:ml-0 desk:w-407"
       :class="reveal('-translate-x-[120%]')"
       src="/images/sss-guitar.webp"
       alt="Man playing an acoustic guitar, seen from above"

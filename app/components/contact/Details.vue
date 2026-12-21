@@ -32,6 +32,16 @@ const bottom = useReveal({ threshold: 0.3, repeat: true })
 
 // shared look of the fields: slim, barely tinted boxes with light text and the same corners as the map,
 // in the calm style of the 4DR Studios site form (there: 5% grey on white; here: 6% white on the dark night)
+// Google's map draws itself at the size it has when it loads and doesn't always follow when its
+// box changes shape (square on phones, wide on desktop). So it reloads when the layout switches.
+const mapKey = ref(0)
+onMounted(() => {
+  const desk = window.matchMedia('(min-width: 56.25rem)')
+  const reload = () => { mapKey.value++ }
+  desk.addEventListener('change', reload)
+  onBeforeUnmount(() => desk.removeEventListener('change', reload))
+})
+
 const field = 'block w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2 font-body text-sm font-light text-frost placeholder:text-frost/45 outline-none transition-colors hover:border-white/20 focus:border-frost/60 focus:bg-white/[0.09] desk:rounded-[calc(var(--spacing)*10)] desk:px-15 desk:py-0 desk:fs-[12.5]'
 </script>
 
@@ -97,9 +107,10 @@ const field = 'block w-full rounded-xl border border-white/10 bg-white/[0.06] px
 
     <!-- map, address and contact details -->
     <div class="flex flex-col gap-5 desk:contents" :class="top.reveal('translate-y-[8%]', 'delay-300')">
-      <div class="aspect-[353/251] w-full overflow-hidden rounded-xl bg-[#e6e6e6] opacity-85 desk:absolute desk:top-256 desk:left-610 desk:w-353 desk:rounded-[calc(var(--spacing)*10)]">
+      <div class="relative aspect-square w-full overflow-hidden rounded-xl bg-[#e6e6e6] opacity-85 desk:absolute desk:aspect-[353/251] desk:top-256 desk:left-610 desk:w-353 desk:rounded-[calc(var(--spacing)*10)]">
         <iframe
-          class="size-full border-0 grayscale-[0.9]"
+          :key="mapKey"
+          class="absolute inset-0 size-full border-0 grayscale-[0.9]"
           title="Map: Videolab, Torenallee 20, Eindhoven"
           src="https://maps.google.com/maps?q=Videolab%2C%20Torenallee%2020%2C%205617%20BC%20Eindhoven&amp;z=16&amp;hl=en&amp;output=embed"
           loading="lazy"

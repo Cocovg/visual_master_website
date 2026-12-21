@@ -8,6 +8,27 @@ const nav = [
 ]
 // the menu item being pointed at (or focused), for the glide wave (see glide-item in main.css)
 const current = ref<number | null>(null)
+
+// The arrow scrolls to Get Inspired with its people and title centred on screen, rather than
+// the section's top edge at the top (that cut the title off). Without JS it's a plain anchor link.
+function toInspired(e: MouseEvent) {
+  const section = document.getElementById('get-inspired')
+  if (!section) return
+  // resting positions (offsetTop ignores the slide-in transforms the photos have before they appear)
+  const parts = [...section.querySelectorAll<HTMLElement>('img, h2')].map((el) => {
+    const parentTop = (el.offsetParent ?? section).getBoundingClientRect().top
+    return { top: parentTop + el.offsetTop, bottom: parentTop + el.offsetTop + el.offsetHeight }
+  })
+  if (!parts.length) return
+  e.preventDefault()
+  const top = Math.min(...parts.map(r => r.top))
+  const bottom = Math.max(...parts.map(r => r.bottom))
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({
+    top: window.scrollY + (top + bottom) / 2 - window.innerHeight / 2,
+    behavior: reduce ? 'auto' : 'smooth',
+  })
+}
 </script>
 
 <!-- Coordinates (desk:left-*, top-*, w-*) are pixels of the 1100 x 661 design. -->
@@ -49,6 +70,9 @@ const current = ref<number | null>(null)
       >{{ item.label }}</a>
     </nav>
 
+    <!-- phones: the 4DR logo above the title (on desktop it sits below the text) -->
+    <img class="w-32 desk:hidden" src="/images/4dr-logo.svg" alt="4DR studios" width="538" height="186">
+
     <h1
       v-dither
       class="font-display text-[clamp(3rem,15vw,5rem)] leading-[0.78] font-black tracking-normal text-frost uppercase desk:absolute desk:top-98 desk:left-136 desk:fs-100"
@@ -61,9 +85,10 @@ const current = ref<number | null>(null)
       <p>{{ loremLarge }}</p>
     </div>
 
-    <img class="hidden desk:absolute desk:block desk:top-549 desk:left-138 desk:w-195" src="/images/4dr-logo.svg" alt="4DR studios" width="538" height="186">
+    <!-- desktop: the logo links to the 4DR Studios site, with a hover note (see StudioLogoLink) -->
+    <StudioLogoLink class="hidden desk:absolute desk:block desk:top-549 desk:left-138 desk:w-195" />
 
-    <a href="#get-inspired" class="hidden animate-bounce text-frost desk:absolute desk:top-605 desk:left-528 desk:block desk:w-44" aria-label="Scroll down">
+    <a href="#get-inspired" @click="toInspired" class="hidden animate-bounce text-frost desk:absolute desk:top-605 desk:left-528 desk:block desk:w-44" aria-label="Scroll down">
       <svg class="h-auto w-full" viewBox="0 0 40 20" aria-hidden="true">
         <path d="M4 4l16 12L36 4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
       </svg>

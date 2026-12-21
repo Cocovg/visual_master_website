@@ -16,7 +16,7 @@ const screens = [
   { src: '/videos/clouseau.mp4', video: true, pauseAt: 'bottom-[3%] left-[6%]', alt: 'Phone screen: Clouseau Spark AR video', width: 384, height: 848, place: 'desk:left-704', ui: 'none', delay: 'delay-300' },
 ]
 
-// Each video can be paused and played again: click the video itself or the round button on it.
+// Each video can be paused and played again with the round button on it (on desktop also by clicking the video).
 // They always play without sound. People who ask for reduced motion get them paused from the start.
 const videos: Record<number, HTMLVideoElement | null> = {}
 const paused = ref<Record<number, boolean>>({})
@@ -34,6 +34,30 @@ function toggleVideo(i: number) {
 onMounted(() => {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   for (const v of Object.values(videos)) v?.pause()
+})
+
+// On phones the screens are small, so a video can be opened big in an overlay: with the
+// enlarge button, or by tapping the video. Close it with the cross, by tapping outside it, or Escape.
+const enlarged = ref<number | null>(null)
+const closeButton = ref<HTMLButtonElement | null>(null)
+function onVideoTap(i: number) {
+  if (window.matchMedia('(max-width: 56.249rem)').matches) enlarged.value = i
+  else toggleVideo(i)
+}
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'Escape') enlarged.value = null
+}
+watch(enlarged, (i) => {
+  document.documentElement.style.overflow = i === null ? '' : 'hidden'
+  if (i === null) window.removeEventListener('keydown', onKey)
+  else {
+    window.addEventListener('keydown', onKey)
+    nextTick(() => closeButton.value?.focus())
+  }
+})
+onBeforeUnmount(() => {
+  document.documentElement.style.overflow = ''
+  window.removeEventListener('keydown', onKey)
 })
 </script>
 
@@ -85,21 +109,31 @@ onMounted(() => {
               loop
               playsinline
               preload="metadata"
-              @click="toggleVideo(i)"
+              @click="onVideoTap(i)"
               @play="paused[i] = false"
               @pause="paused[i] = true"
             />
-            <button
-              type="button"
-              class="absolute grid size-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost desk:size-30"
-              :class="s.pauseAt"
-              :aria-label="paused[i] ? 'Play video' : 'Pause video'"
-              :aria-pressed="!!paused[i]"
-              @click="toggleVideo(i)"
-            >
-              <svg v-if="paused[i]" class="w-[45%] translate-x-[8%]" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" /></svg>
-              <svg v-else class="w-[45%]" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zm7 0h4v15h-4z" fill="currentColor" /></svg>
-            </button>
+            <!-- pause/play, and on phones an enlarge button next to it -->
+            <div class="absolute flex gap-1" :class="s.pauseAt">
+              <button
+                type="button"
+                class="grid size-8 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost desk:size-30"
+                :aria-label="paused[i] ? 'Play video' : 'Pause video'"
+                :aria-pressed="!!paused[i]"
+                @click="toggleVideo(i)"
+              >
+                <svg v-if="paused[i]" class="w-[45%] translate-x-[8%]" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" /></svg>
+                <svg v-else class="w-[45%]" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zm7 0h4v15h-4z" fill="currentColor" /></svg>
+              </button>
+              <button
+                type="button"
+                class="grid size-8 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost desk:hidden"
+                aria-label="Enlarge video"
+                @click="enlarged = i"
+              >
+                <svg class="w-[48%]" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </div>
           </template>
           <img v-else class="size-full object-cover" :src="s.src" :alt="s.alt" :width="s.width" :height="s.height" loading="lazy">
 
@@ -140,5 +174,44 @@ onMounted(() => {
       <p>{{ loremIntroA }}</p>
       <p>{{ loremIntroB }}</p>
     </div>
+
+    <!-- phones: the enlarged video -->
+    <Teleport to="body">
+      <Transition
+        enter-active-class="transition-opacity duration-300"
+        leave-active-class="transition-opacity duration-200"
+        enter-from-class="opacity-0"
+        leave-to-class="opacity-0"
+      >
+        <div
+          v-if="enlarged !== null"
+          class="fixed inset-0 z-[60] grid place-items-center bg-black/90 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="screens[enlarged]!.alt"
+          @click.self="enlarged = null"
+        >
+          <video
+            class="max-h-[85svh] max-w-full rounded-2xl shadow-[0_18px_40px_rgb(0_0_0/0.5)]"
+            :src="screens[enlarged]!.src"
+            :width="screens[enlarged]!.width"
+            :height="screens[enlarged]!.height"
+            autoplay
+            muted
+            loop
+            playsinline
+          />
+          <button
+            ref="closeButton"
+            type="button"
+            class="absolute top-4 right-4 grid size-11 place-items-center rounded-full border-2 border-frost bg-night/85 text-frost focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost"
+            aria-label="Close video"
+            @click="enlarged = null"
+          >
+            <svg class="w-[45%]" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </Transition>
+    </Teleport>
   </DesignStage>
 </template>

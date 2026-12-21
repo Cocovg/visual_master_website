@@ -2,9 +2,10 @@
 // Phone and small-tablet navigation (hidden from the desk breakpoint up, where each page
 // header shows its own menu).
 //
-// A slim bar along the top with the 4DR logo and a Menu button. It tucks away while you
-// scroll down to read and comes back as soon as you scroll up. Over the page header it is
-// see-through; further down it gets a dark, frosted background so it stays readable.
+// Just a Menu button floating in the top right corner (no bar, no logo), on its own dark,
+// frosted pill so it stays readable over photos and text. It tucks away while you scroll
+// down to read and comes back as soon as you scroll up; away from the top of the page it
+// comes back as a round button with only the three lines.
 // The Menu button opens a full-screen menu with large links, the current page in light blue,
 // and the studio's phone and e-mail at the bottom.
 const links = [
@@ -19,7 +20,8 @@ const links = [
 const route = useRoute()
 const open = ref(false)
 const hidden = ref(false)
-const solid = ref(false)
+// at the very top the button says "Menu"; further down it is just the three lines
+const atTop = ref(true)
 const button = ref<HTMLButtonElement | null>(null)
 
 let lastY = 0
@@ -28,7 +30,7 @@ let frame = 0
 function update() {
   frame = 0
   const y = window.scrollY
-  solid.value = y > 40
+  atTop.value = y < 80
   // hide while scrolling down past the first screen, show again on the way up
   if (y > window.innerHeight * 0.6 && y > lastY + 4) hidden.value = true
   else if (y < lastY - 4 || y < 80) hidden.value = false
@@ -75,26 +77,26 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="desk:hidden">
+    <!-- the strip itself lets taps through; only the button catches them -->
     <header
-      class="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between px-5 transition-[translate,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-      :class="[
-        hidden && !open ? '-translate-y-full' : 'translate-y-0',
-        solid && !open ? 'bg-night/85 shadow-[0_6px_20px_rgb(8_0_12/0.35)] backdrop-blur-md' : 'bg-transparent',
-      ]"
+      class="pointer-events-none fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-end px-5 transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      :class="hidden && !open ? '-translate-y-[150%]' : 'translate-y-0'"
     >
-      <NuxtLink to="/" class="block w-24" aria-label="Visual Master, home">
-        <img class="w-full" src="/images/4dr-logo.svg" alt="" width="538" height="186">
-      </NuxtLink>
-
       <button
         ref="button"
         type="button"
-        class="relative z-10 inline-flex h-11 items-center gap-3 rounded-full border border-frost/50 bg-night/40 pr-4 pl-5 font-display text-sm font-bold tracking-[0.08em] text-frost uppercase backdrop-blur-sm transition-colors active:bg-frost active:text-night"
+        class="pointer-events-auto relative z-10 inline-flex h-11 min-w-11 items-center rounded-full border border-frost/50 bg-night/60 shadow-[0_4px_14px_rgb(8_0_12/0.3)] font-display text-sm font-bold tracking-[0.08em] text-frost uppercase backdrop-blur-sm transition-[padding,background-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:bg-frost active:text-night"
+        :class="open || atTop ? 'pr-4 pl-5' : 'px-[11px]'"
         :aria-expanded="open"
         aria-controls="mobile-menu"
         @click="open ? close() : (open = true)"
       >
-        {{ open ? 'Close' : 'Menu' }}
+        <!-- the word folds away smoothly (width, space and fade together) into a round button;
+             it stays in the page, so screen readers still hear it -->
+        <span
+          class="block overflow-hidden whitespace-nowrap transition-[max-width,margin,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          :class="open || atTop ? 'mr-3 max-w-16 opacity-100' : 'mr-0 max-w-0 opacity-0'"
+        >{{ open ? 'Close' : 'Menu' }}</span>
         <!-- three lines; when open the outer two cross into an X and the middle one fades out -->
         <span class="relative block h-3.5 w-5" aria-hidden="true">
           <span

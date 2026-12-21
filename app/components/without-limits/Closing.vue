@@ -10,8 +10,9 @@ const cta = useReveal({ threshold: 0.35, repeat: true })
     <div :ref="dancer.target" class="pointer-events-none absolute inset-x-0 top-0 h-[55%]" aria-hidden="true" />
     <div :ref="cta.target" class="pointer-events-none absolute inset-x-0 bottom-0 h-[45%]" aria-hidden="true" />
 
-    <!-- the dancer steps in from the right, then sways gently (desktop only) -->
-    <div class="hidden desk:absolute desk:block desk:top-40 desk:left-540 desk:w-555" :class="dancer.reveal('translate-x-[30%]', 'delay-150')">
+    <!-- the dancer steps in from the right, then sways gently (desktop only); his ink fills the right
+         column, 570 to 962 -->
+    <div class="hidden desk:absolute desk:block desk:top-82 desk:left-458 desk:w-512" :class="dancer.reveal('translate-x-[30%]', 'delay-150')">
       <img
         class="w-full motion-safe:animate-float [--float-x:-1.5%] [--float-y:-2%] [--float-rot:1.5deg] [--float-time:6.5s]"
         src="/images/wl-witt.webp"

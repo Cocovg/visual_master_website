@@ -22,7 +22,8 @@ const divider = 'block h-px w-2/3 self-center bg-white/30 desk:self-auto desk:ab
 <!-- Coordinates are pixels of the 1100 x 600 design. -->
 <template>
   <DesignStage id="contact" as="footer" :height="600" class="bg-grape text-[#fdf3ff] [&>.stage]:items-center [&>.stage]:pb-28 [&>.stage]:text-center desk:[&>.stage]:pb-0 desk:[&>.stage]:text-left">
-    <img class="w-36 desk:absolute desk:top-144 desk:left-128 desk:w-158" src="/images/4dr-logo.svg" alt="4DR studios" width="538" height="186">
+    <!-- links to the 4DR Studios site, with a hover note on desktop (see StudioLogoLink) -->
+    <StudioLogoLink class="block w-36 desk:absolute desk:top-144 desk:left-128 desk:w-158" />
 
     <address class="text-sm leading-[1.6] not-italic uppercase desk:absolute desk:top-252 desk:left-130 desk:w-242 desk:fs-[15.5] desk:leading-[1.22]">
       Videolab<br>
