@@ -16,7 +16,9 @@ const socials = [
 ]
 
 const heading = 'font-body text-[13px] leading-[1.2] font-semibold uppercase desk:fs-16'
-const divider = 'block h-px w-2/3 self-center bg-white/30 desk:self-auto desk:absolute desk:top-200 desk:h-172 desk:w-[max(1px,calc(var(--spacing)*2))]'
+// address lines and page links share one text style, so their rows line up on desktop
+const text = 'text-sm leading-[1.6] uppercase desk:fs-[15.5] desk:leading-[1.22]'
+const divider = 'block h-px w-2/3 self-center bg-white/30 desk:self-auto desk:absolute desk:top-222 desk:h-149 desk:w-[max(1px,calc(var(--spacing)*2))]'
 </script>
 
 <!-- Coordinates are pixels of the 1100 x 600 design. -->
@@ -25,14 +27,18 @@ const divider = 'block h-px w-2/3 self-center bg-white/30 desk:self-auto desk:ab
     <!-- links to the 4DR Studios site, with a hover note on desktop (see StudioLogoLink) -->
     <StudioLogoLink class="block w-36 desk:absolute desk:top-144 desk:left-128 desk:w-158" />
 
-    <address class="text-sm leading-[1.6] not-italic uppercase desk:absolute desk:top-252 desk:left-130 desk:w-242 desk:fs-[15.5] desk:leading-[1.22]">
-      Videolab<br>
-      Torenallee 20<br>
-      5617 BC Eindhoven<br>
-      The Netherlands<br>
-      <a href="tel:+31407820035" class="no-underline hover:text-frost">(+31)040 – 782 00 35</a><br>
-      <a href="mailto:info@4drstudios.com" class="underline hover:text-ribbon">info@4drstudios.com</a>
-    </address>
+    <!-- three parts: their headings share one line (top 222), their contents the next -->
+    <div class="desk:absolute desk:top-222 desk:left-130 desk:w-260">
+      <h3 :class="heading">Contact information</h3>
+      <address :class="text" class="mt-3 not-italic desk:mt-16">
+        Videolab<br>
+        Torenallee 20<br>
+        5617 BC Eindhoven<br>
+        The Netherlands<br>
+        <a href="tel:+31407820035" class="no-underline hover:text-frost">(+31)040 – 782 00 35</a><br>
+        <a href="mailto:info@4drstudios.com" class="underline hover:text-ribbon">info@4drstudios.com</a>
+      </address>
+    </div>
 
     <span :class="divider" class="desk:left-405" aria-hidden="true" />
 
@@ -52,8 +58,12 @@ const divider = 'block h-px w-2/3 self-center bg-white/30 desk:self-auto desk:ab
 
     <span :class="divider" class="desk:left-685" aria-hidden="true" />
 
-    <nav class="grid grid-cols-2 justify-items-center gap-x-10 gap-y-1 desk:grid-flow-col desk:grid-cols-none desk:grid-rows-4 desk:justify-start desk:justify-items-start desk:absolute desk:top-222 desk:left-727 desk:gap-x-45 desk:gap-y-15" aria-label="Footer">
-      <NuxtLink v-for="l in links" :key="l.label" :to="l.href" :class="heading" class="py-2.5 no-underline hover:text-ribbon desk:py-0">{{ l.label }}</NuxtLink>
+    <!-- three rows, each two address lines apart -->
+    <nav class="desk:absolute desk:top-222 desk:left-727" aria-labelledby="footer-pages">
+      <h3 id="footer-pages" :class="heading">Explore pages</h3>
+      <div class="mt-1 grid grid-cols-2 justify-items-center gap-x-10 gap-y-1 desk:mt-16 desk:grid-flow-col desk:grid-cols-none desk:grid-rows-3 desk:justify-start desk:justify-items-start desk:gap-x-30 desk:gap-y-[calc(var(--spacing)*18.91)]">
+        <NuxtLink v-for="l in links" :key="l.label" :to="l.href" :class="text" class="py-2.5 whitespace-nowrap no-underline hover:text-ribbon desk:py-0">{{ l.label }}</NuxtLink>
+      </div>
     </nav>
   </DesignStage>
 </template>
