@@ -6,6 +6,7 @@ const steps = [
   {
     title: 'Simple & fast',
     titlePlace: 'desk:left-138',
+    numberPlace: 'desk:left-0',
     copyPlace: 'desk:left-137 desk:w-331',
     img: { src: '/images/pr-gown.webp', alt: 'Red-haired woman in a patterned off-the-shoulder gown, sitting on the floor', width: 747, height: 843, place: 'desk:left-590 desk:w-421', from: 'translate-x-[20%]' },
     gap: 0,
@@ -13,6 +14,7 @@ const steps = [
   {
     title: 'Add some flair',
     titlePlace: 'desk:right-142',
+    numberPlace: 'desk:right-0',
     copyPlace: 'desk:left-522 desk:w-442',
     img: { src: '/images/pr-drummer.webp', srcset: '/images/pr-drummer.webp 444w, /images/pr-drummer@2x.webp 889w', sizes: '(min-width: 56.25rem) 27vw, 80vw', alt: 'Drummer in a denim shirt and patterned trousers, sitting on a stool with drumsticks raised', width: 444, height: 681, place: 'max-desk:w-[85%] desk:left-71 desk:w-309', from: '-translate-x-[20%]' },
     gap: 147,
@@ -20,6 +22,7 @@ const steps = [
   {
     title: 'All out',
     titlePlace: 'desk:left-138',
+    numberPlace: 'desk:left-0',
     copyPlace: 'desk:left-137 desk:w-331',
     img: { src: '/images/pr-guitarist.webp', srcset: '/images/pr-guitarist.webp 540w, /images/pr-guitarist@2x.webp 1080w', sizes: '(min-width: 56.25rem) 48vw, 80vw', alt: 'Guitarist in a suede jacket playing a signed acoustic guitar, seen from below', width: 540, height: 484, place: 'desk:left-540 desk:w-524', from: 'translate-x-[20%]' },
     gap: 139,
@@ -42,6 +45,11 @@ const reveals = steps.map(() => useReveal({ threshold: 0.35, repeat: true }))
         class="font-display text-[clamp(2.25rem,11vw,3.5rem)] leading-[0.9] font-black text-frost uppercase desk:absolute desk:top-75 desk:fs-76 desk:whitespace-nowrap"
         :class="[s.titlePlace, reveals[i]!.reveal('translate-y-[30%]')]"
       >
+        <!-- the step number, small in light blue above the title (on its side of the band) -->
+        <span
+          class="mb-2 block text-[0.4em] leading-none tracking-[0.12em] text-ribbon desk:absolute desk:bottom-full desk:mb-10"
+          :class="s.numberPlace"
+        >{{ String(i + 1).padStart(2, '0') }}</span>
         {{ s.title }}
       </h2>
 
