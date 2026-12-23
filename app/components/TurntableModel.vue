@@ -14,8 +14,9 @@ const models = new Map<string, Promise<import('three').Object3D>>()
 //        negative turns the other way
 // Three.js is only loaded in the browser, and only renders while the model is on screen.
 // With reduced motion the model stands still at its angle.
-// Visitors can also turn it themselves: drag sideways (a full box width is one full turn),
-// or focus it and use the arrow keys. Vertical swipes on phones still scroll the page.
+// Visitors can also turn it themselves: swipe sideways on a touch screen (a full box width is one
+// full turn), or focus it and use the arrow keys. Vertical swipes on phones still scroll the page.
+// On desktop the mouse does not turn it.
 const props = withDefaults(defineProps<{
   src: string
   label: string
@@ -146,9 +147,11 @@ onMounted(async () => {
   }
 
   // turning it by hand
+  const desk = window.matchMedia('(min-width: 56.25rem)')
   let dragFrom: { x: number, turned: number, id: number } | null = null
   function onDown(e: PointerEvent) {
     if (e.button !== 0) return
+    if (e.pointerType === 'mouse' && desk.matches) return // not with the mouse on desktop
     dragFrom = { x: e.clientX, turned, id: e.pointerId }
     el!.setPointerCapture(e.pointerId)
     el!.dataset.dragging = ''
@@ -226,9 +229,9 @@ onBeforeUnmount(() => stop())
   <div
     ref="host"
     role="img"
-    :aria-label="`${label}. Drag sideways or use the arrow keys to turn it.`"
+    :aria-label="`${label}. Swipe sideways or use the arrow keys to turn it.`"
     tabindex="0"
-    class="relative cursor-grab touch-pan-y transition-opacity duration-700 select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-frost data-dragging:cursor-grabbing"
+    class="relative cursor-grab touch-pan-y desk:cursor-auto transition-opacity duration-700 select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-frost data-dragging:cursor-grabbing"
     :class="ready ? 'opacity-100' : 'opacity-0'"
   />
 </template>

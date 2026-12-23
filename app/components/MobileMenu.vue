@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
         </ul>
 
         <div class="menu-item mt-auto border-t border-frost/20 pt-6 font-body text-base leading-relaxed font-light text-[#b4a9c4]" :style="{ '--i': links.length }">
-          <a href="tel:+31407820035" class="block text-frost no-underline">(+31)040 – 782 00 35</a>
+          <a href="tel:+31407920035" class="block text-frost no-underline">(+31)40 – 792 00 35</a>
           <a href="mailto:info@4drstudios.com" class="block text-frost no-underline">info@4drstudios.com</a>
         </div>
       </nav>

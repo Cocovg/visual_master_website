@@ -35,7 +35,7 @@ const divider = 'block h-px w-2/3 self-center bg-white/30 desk:self-auto desk:ab
         Torenallee 20<br>
         5617 BC Eindhoven<br>
         The Netherlands<br>
-        <a href="tel:+31407820035" class="no-underline hover:text-frost">(+31)040 – 782 00 35</a><br>
+        <a href="tel:+31407920035" class="no-underline hover:text-frost">(+31)40 – 792 00 35</a><br>
         <a href="mailto:info@4drstudios.com" class="underline hover:text-ribbon">info@4drstudios.com</a>
       </address>
     </div>
