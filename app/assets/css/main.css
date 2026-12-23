@@ -137,14 +137,14 @@
   & p:last-child {
     margin-bottom: 0;
   }
-  /* on phones: a comfortable reading size, still justified; hyphenation keeps narrow lines
+  /* on phones: compact, so long texts stay short to scroll past; still justified; hyphenation keeps narrow lines
      from opening up big gaps between words */
   @media (width < 56.25rem) {
     /* keep lines a comfortable length on tablets */
     max-width: 36rem;
     & p {
-      font-size: 15px;
-      line-height: 1.65;
+      font-size: 14px;
+      line-height: 1.4;
       text-align: justify;
       hyphens: auto;
       margin-bottom: 1em;

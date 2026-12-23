@@ -6,7 +6,7 @@
 const people = [
   { src: '/images/inspired-dancer.webp', alt: 'Dancer in a black crop top and baggy trousers, arms spread', width: 403, height: 519, place: 'desk:left-172 desk:top-262 desk:w-300', mobile: 'max-desk:w-[38%] max-desk:mb-[18%] max-desk:-mr-[6%] max-desk:-rotate-6', from: '-translate-x-[70%] translate-y-[15%] -rotate-12', delay: 'delay-0' },
   { src: '/images/vodafone-basketball.webp', alt: 'Basketball player dribbling', width: 411, height: 487, place: 'desk:left-396 desk:top-307 desk:w-284', mobile: 'max-desk:relative max-desk:z-10 max-desk:w-[36%] max-desk:mb-0 max-desk:rotate-3', from: 'translate-y-[60%]', delay: 'delay-150' },
-  { src: '/images/steve-guitar.webp', alt: 'Guitarist with a white electric guitar', width: 720, height: 960, place: 'desk:left-598 desk:top-281 desk:w-440', mobile: 'max-desk:w-[42%] max-desk:mb-[20%] max-desk:-ml-[16%] max-desk:rotate-6', from: 'translate-x-[70%] translate-y-[15%] rotate-12', delay: 'delay-300' },
+  { src: '/images/steve-guitar.webp', alt: 'Guitarist with a white electric guitar', width: 720, height: 960, place: 'desk:left-576 desk:top-223 desk:w-484', mobile: 'max-desk:w-[46%] max-desk:mb-[20%] max-desk:-ml-[20%] max-desk:rotate-6', from: 'translate-x-[70%] translate-y-[15%] rotate-12', delay: 'delay-300' },
 ]
 
 // The photos move in once a third of the section is on screen, and again every time you
